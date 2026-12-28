@@ -611,7 +611,8 @@ body{background:#fff;color:#111}
 <script src="data/catalog-2027.js?v=20270101"></script>
 <script src="brand/price-switch.js?v=20270101"></script>
 <script src="brand/nye-tema.js?v=20270105"></script>
-<link rel="stylesheet" href="brand/newyear-2026.css?v=20270105">
+<link rel="stylesheet" href="brand/newyear-2026.css?v=20270105b">
+<link rel="stylesheet" href="brand/klar.css?v=20270105b">
 <script src="brand/fireworks.js?v=20261228n" defer></script>
 </head>
 <body>
@@ -676,12 +677,19 @@ body{background:#fff;color:#111}
       <div class="summary-body">
 
         <div class="plan" id="planBox"></div>
-
-        <div class="equipment-box" id="equipmentBox">
-          <div class="equipment-head">
+        <div class="discount" id="discountRow" style="display:none"></div>
+        <div class="selection-list" id="selectionList"></div>
+        <div class="overlap-warning" id="overlapWarning"></div>
+        <div class="summary-actions">
+          <button class="action secondary" title="Ryd kundens valg i alle tre faner" onclick="newCustomer()">Ny kunde</button>
+          <button class="action primary" id="copyBtn">Kopiér oversigt</button>
+          <button class="action secondary direct-provider-btn" id="providerPriceOpen" type="button">Se pris direkte hos udbyder</button>
+        </div>
+        <details class="equipment-box" id="equipmentBox">
+          <summary class="equipment-head">
             <strong>Ekstra udstyr</strong>
             <span class="equipment-total" id="equipmentTotal">+0 kr./md.</span>
-          </div>
+          </summary>
           <div class="equipment-row">
             <div>
               <div class="equipment-name">Streamer / TV-boks</div>
@@ -704,18 +712,11 @@ body{background:#fff;color:#111}
               <button type="button" id="audioPlus" aria-label="Tilføj én Audio-enhed">+</button>
             </div>
           </div>
-        </div>
-
-        <div class="discount" id="discountRow" style="display:none"></div>
-        <div class="selection-list" id="selectionList"></div>
-        <div class="overlap-warning" id="overlapWarning"></div>
-        <div class="summary-actions">
-          <button class="action secondary" title="Ryd kundens valg i alle tre faner" onclick="newCustomer()">Ny kunde</button>
-          <button class="action primary" id="copyBtn">Kopiér oversigt</button>
-          
-          <button class="action secondary direct-provider-btn" id="providerPriceOpen" type="button">Se pris direkte hos udbyder</button>
-        </div>
-        <div class="notice"><strong>Bemærk:</strong> Dette er en uofficiel kanal- og pointberegner lavet af <strong>Søren Andersen M92269</strong>. Point og priser er sat ud fra YouSees kanaloversigt pr. 4. september 2026. Foreningspriser og særlige aftaler kan afvige.</div>
+        </details>
+        <details class="quiet-note">
+          <summary>Bemærk om beregneren</summary>
+          <div class="notice"><strong>Bemærk:</strong> Dette er en uofficiel kanal- og pointberegner lavet af <strong>Søren Andersen M92269</strong>. Point og priser er sat ud fra YouSees kanaloversigt pr. 4. september 2026. Foreningspriser og særlige aftaler kan afvige.</div>
+        </details>
       </div>
     </div>
 </aside>
@@ -1243,6 +1244,8 @@ function renderSummary(){
   document.getElementById('streamerCount').textContent=extraEquipment.streamer;
   document.getElementById('audioCount').textContent=extraEquipment.audio;
   document.getElementById('equipmentTotal').textContent=`+${extrasPrice.toLocaleString('da-DK')} kr./md.`;
+  const equipmentBox=document.getElementById('equipmentBox');
+  if(equipmentBox && extrasPrice) equipmentBox.open=true;
 
   if(legacy){
     document.getElementById('planBox').innerHTML=`<strong>Samlet LEGACY-forbrug: ${p} point</strong><span class="subtle">Denne fane beregner kun point. Månedspris er ikke oplyst.</span>`;
