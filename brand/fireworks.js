@@ -1,6 +1,19 @@
-/* Raketter bag indholdet. Klik rammer stadig beregneren. */
+/* Raketter bag indholdet. Klik rammer stadig beregneren.
+   Vises til og med 4. januar 2027. Fra 5. januar er både raketter og hilsen væk. */
 (function () {
   "use strict";
+  var force = new URLSearchParams(location.search).get("nytaar");
+  var day = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Copenhagen",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+  var show = force === "ja" ? true : force === "nej" ? false : day < "2027-01-05";
+  if (!show) {
+    document.querySelectorAll(".nye-skyline").forEach(function (el) { el.remove(); });
+    return;
+  }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var canvas = document.createElement("canvas");
