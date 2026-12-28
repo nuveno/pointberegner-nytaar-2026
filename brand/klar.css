@@ -1,8 +1,10 @@
-/* Arbejdsbord. Samme ramme på alle faner. Beregningen er uændret. */
-html:not(.nye-aktiv) :is(.hero,.stream-hero,.clean-intro){display:none!important}
-html.nye-aktiv :is(.hero,.stream-hero,.clean-intro){display:block!important;padding:0!important;min-height:0!important;background:#0c1430!important;border:0!important}
-html.nye-aktiv :is(.hero-inner,.clean-intro-inner,.stream-hero .stream-width){display:none!important}
-html.nye-aktiv .nye-skyline{padding:7px 12px!important;font-size:12px!important;letter-spacing:.18em!important}
+/* Kort i gitter. Kundesagen bliver stående. Beregningen er uændret. */
+html.nye-aktiv .nye-skyline{padding:6px 12px 0!important;font-size:13px!important}
+#heroPriceCard{display:none!important}
+body :is(.hero,.stream-hero,.clean-intro) :is(.eyebrow,.clean-kicker){display:none!important}
+body :is(.hero,.stream-hero,.clean-intro) h1{font-size:28px!important;margin:6px 0 0!important}
+body :is(.hero,.stream-hero,.clean-intro) p:not(.nye-skyline){display:none!important}
+body :is(.hero-inner,.clean-intro-inner){padding-top:8px!important;padding-bottom:12px!important}
 
 body{background:#f4f6f4!important;color:#1c2420!important}
 body .topbar{background:#fff!important;border-bottom:1px solid #e4e8e4!important}
@@ -17,21 +19,11 @@ body .filters{gap:2px!important;padding:0 0 8px!important;background:transparent
 body .filter{padding:4px 8px!important;font-size:12px!important;font-weight:650!important;background:transparent!important;border-color:transparent!important;color:#667068!important;box-shadow:none!important}
 body .filter.active{background:#e7f8ec!important;color:#0b6b2c!important;border-color:#c6ead2!important}
 
-body .category{margin:0 0 14px}
-body .category-head{margin-bottom:6px}
-body .category-head h2{font-size:15px!important;margin:0}
-body .grid{display:flex!important;flex-direction:column!important;gap:6px!important}
-body .row-card{position:relative;display:grid!important;grid-template-columns:22px 64px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:0!important;height:52px;padding:0 12px!important;border:1px solid #e3e7e3!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
-body .row-card .logo-box{width:64px!important;height:32px!important;margin:0!important;padding:0!important;background:transparent!important}
-body .row-card .logo-box img{max-height:28px!important;max-width:60px!important}
-body .row-card .card-name{font-size:14px!important;font-weight:700}
-body .row-card .points{font-size:12px!important;color:#5c6761}
-body .row-card .variant-note{position:static!important;font-size:11px;color:#7a847e;background:transparent;padding:0}
-body .row-card .check{position:static!important;display:none;width:18px;height:18px;border-radius:50%;background:#00d639;color:#10210f;font-size:12px;align-items:center;justify-content:center}
-body .row-card.selected{border:1px solid #00a63a!important;background:#f3fff6!important;box-shadow:none!important}
-body .row-card.selected .check{display:flex!important}
-body .row-card.selected .points{color:#0b6b2c!important;background:transparent!important;font-weight:750}
-body .select-btn{position:absolute;inset:0}
+body .category-head h2{font-size:16px!important;margin:0}
+body .grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+body .card{min-height:168px!important;background:#fff!important;border:1px solid #e3e7e3!important;border-radius:16px!important;box-shadow:none!important}
+body .card.selected{border:2px solid #00a63a!important;background:#f3fff6!important;box-shadow:none!important}
+body .card.selected .points,body .card.selected .check{background:#dff6e6!important;color:#0b6b2c!important}
 
 body .summary{border:1px solid #e3e7e3!important;border-radius:16px!important;overflow:hidden;background:#fff!important}
 body .summary-top{padding:16px!important;background:#171c19!important;border-bottom:0!important;color:#fff!important}
@@ -67,8 +59,12 @@ body .mobile-summary{background:#171c19!important;border-top:3px solid #00d639!i
 body .mobile-summary button{background:#00d639!important;color:#10210f!important}
 
 @media(max-width:1100px){
+  body .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   body.has-kundesag .clean-wrap,body.has-kundesag .stream-width,body.has-kundesag .fixed-main{margin-right:0}
   body .kundesag-rail{top:auto;right:0;left:0;bottom:0;width:auto;border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
   body .kundesag-list,body .kundesag-rail a{display:none}
   body .modal-backdrop{padding:12px!important;align-items:flex-end!important}
+}
+@media(max-width:700px){
+  body .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }

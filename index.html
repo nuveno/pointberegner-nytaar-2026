@@ -1027,12 +1027,11 @@ function isSelected(id){return !!selected[id]}
 function cardHTML(item){
   item=getModeItem(item);
   const sel=isSelected(item.id);
-  return `<article class="card row-card ${sel?'selected':''} ${item.included?'included-card':''}" data-id="${item.id}">
+  return `<article class="card ${sel?'selected':''} ${item.included?'included-card':''}" data-id="${item.id}">
+    ${item.options?'<span class="variant-note">flere varianter</span>':''}
     <span class="check">✓</span>
-    <div class="logo-box"><img src="${item.img}" alt="" onerror="this.style.display='none'"></div>
-    <div class="card-name">${item.name}</div>
-    <div class="points ${item.legacyUnknown?'legacy-unknown':''}">${item.included?'Inkluderet':pointText(item)}</div>
-    ${item.options?'<span class="variant-note">varianter</span>':''}
+    <div class="logo-box"><img src="${item.img}" alt="${item.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="logo-fallback">${item.name}</div></div>
+    <div class="card-footer"><div class="card-name">${item.name}</div><div class="points ${item.legacyUnknown?'legacy-unknown':''}">${item.included?'Inkluderet':pointText(item)}</div></div>
     <button class="select-btn" aria-label="Vælg ${item.name}" data-id="${item.id}"></button>
   </article>`;
 }
