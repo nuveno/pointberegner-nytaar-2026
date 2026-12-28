@@ -1,0 +1,19 @@
+GOOGLE ANALYTICS 4 – AKTIVERET
+
+Measurement ID:
+G-28G6Y7QXKR
+
+Google Analytics er nu sat op på:
+- YouSee Play / LEGACY
+- Sport – hjælp
+- Faste pakker
+
+Analytics indlæses først efter brugerens samtykke.
+Der sendes pageviews og privacy-safe værktøjsevents.
+Kundens fritekst, søgning, navn og mail sendes ikke som custom Analytics-events.
+
+Efter deploy til Netlify:
+1. Åbn siden.
+2. Vælg "Tillad statistik".
+3. Gå til Google Analytics -> Rapporter -> Realtid.
+4. Din egen aktive session bør normalt dukke op kort efter.

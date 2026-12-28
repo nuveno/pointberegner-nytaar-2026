@@ -1,0 +1,31 @@
+/* Nytår: bånd + farver i normalt flow. Raketter ligger bag indholdet og fanger ikke klik. */
+.nye-ribbon{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:46px;width:100%;margin:0;padding:0 12px;background:#0c1430 url("newyear-stars.svg") center/240px 46px repeat-x;border-bottom:1px solid #e4c36a;pointer-events:none;user-select:none}
+.nye-ribbon span{display:inline-block;padding:10px 16px;background:#0c1430;color:#ffe7a8;font:700 14px/1.2 system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap;box-shadow:0 0 16px 10px #0c1430}
+#nye-fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html body{position:relative;z-index:0;background:#070b16!important;color:#1c1914!important}
+body>main{position:relative;z-index:1;background:#f7f4ec!important;color:#1b1914!important}
+body>main::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#f7f4ec}
+body .topbar{background:linear-gradient(110deg,#fffdf8,#f8efd8)!important;border-bottom-color:#e6d3a4!important}
+body .topbar .brand-badge{background:linear-gradient(130deg,#1b2748,#121a33)!important;color:#ffe7a8!important;border-color:#d7b25e!important}
+body .creator{color:#7a6a4e!important}
+body :is(.hero,.stream-hero,.clean-intro){background-color:transparent!important;background-image:linear-gradient(180deg,rgba(6,10,24,.08),rgba(6,10,24,.55)),url("newyear-stars.svg")!important;background-size:auto,280px 160px!important;background-repeat:no-repeat,repeat!important;border-color:transparent!important;box-shadow:none!important}
+body :is(.hero,.stream-hero,.clean-intro) h1{color:#fff8ea!important;text-shadow:0 2px 18px rgba(5,8,20,.85)}
+body :is(.hero,.stream-hero,.clean-intro) p{color:#f3e6c8!important;text-shadow:0 1px 10px rgba(5,8,20,.75)}
+body .hero-card{background:linear-gradient(165deg,#fffefb,#fff4dc)!important;color:#1b1914!important;border-color:#ead7a4!important}
+body .hero-card .big{color:#1b1914!important}
+body .hero-card .small{color:#5c5346!important}
+body :is(.eyebrow,.clean-kicker){background:#fff1cc!important;color:#5c3d0e!important;border-color:#e2c27a!important}
+body :is(.new-badge,.tool-tabs .stream-new){background:#121a33!important;color:#ffe7a8!important;border-color:#121a33!important}
+body :is(.tool-tabs,.filters){background:#f3ead8!important;border-color:#e0cfaa!important}
+body .tool-tabs>button,body .filter,body .mode-tab{color:#2a2418!important}
+body .tool-tabs>button:is(.active,[aria-selected=true],[aria-current=page]),body .filter.active,body .sport-chip.active,body main>nav button[aria-pressed=true],body .mode-tab.active{background:linear-gradient(135deg,#1a2444,#10182e)!important;color:#ffe7a8!important;border-color:#10182e!important;box-shadow:inset 0 -3px #e8c56a!important}
+body :is(.card.selected,.service.selected,.mobile-choice:has(input:checked),.stream-toggle:has(input:checked)){background:#fff8e8!important;border-color:#b8860b!important;box-shadow:inset 0 0 0 1px #b8860b!important}
+body :is(.action.primary,.modal-save,.mobile-summary button,.check,.selected .service-check,.sport-analyze-btn,.package-pick,.overview-button,#doneVariants,.clean-analyze,.main-cta){background:linear-gradient(180deg,#ffe08a,#e0aa3a)!important;color:#1a1408!important;border-color:#c9962e!important}
+body .package-pick[aria-pressed=true]{background:#121a33!important;color:#ffe7a8!important}
+body :is(.summary-top,.fixed-card-top,.customer-summary-top,.answer-top){background:linear-gradient(125deg,#1a2444,#0d1326)!important;box-shadow:inset 0 -3px #e8c56a!important;color:#fff8ea!important}
+body :is(.summary-top,.fixed-card-top,.customer-summary-top,.answer-top) :is(.price,.fixed-price,.total){color:#ffe7a8!important}
+body .mobile-summary{background:#10182e!important;border-top-color:#e8c56a!important}
+body :is(input,select,textarea){accent-color:#c9962e}
+body :focus-visible{outline:3px solid #a97612!important;outline-offset:3px}
+@media print{.nye-ribbon,#nye-fireworks{display:none!important}}
+@media (prefers-reduced-motion:reduce){#nye-fireworks{display:none!important}}

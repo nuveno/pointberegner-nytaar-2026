@@ -1,0 +1,19 @@
+/* V53: larger channel and service logos on the calculator and fixed packages. */
+#content .card,
+#content .card.included-card{padding:12px!important;min-height:232px!important}
+#content .logo-box{height:158px!important;padding:8px 2px!important;min-width:0}
+#content .logo-box img{display:block;width:100%!important;max-width:100%!important;height:140px!important;max-height:140px!important;object-fit:contain!important}
+#content .card-footer{padding-top:6px;min-width:0}
+#content .card-name{overflow-wrap:anywhere}
+#selectionList .sel img{width:54px;height:48px;flex-shrink:0;object-fit:contain}
+.channel-overview .channel-cell{gap:16px;min-height:66px}
+.channel-overview .channel-cell img{width:90px;height:64px;flex:0 0 90px;object-fit:contain}
+.channel-overview .channel-cell span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:670px){
+ #content .card,#content .card.included-card{padding:10px!important;min-height:214px!important}
+ #content .logo-box{height:136px!important;padding:7px 0!important}
+ #content .logo-box img{height:120px!important;max-height:120px!important}
+ .channel-overview table{min-width:620px}
+ .channel-overview .channel-cell{gap:10px;min-height:54px}
+ .channel-overview .channel-cell img{width:70px;height:52px;flex-basis:70px}
+}

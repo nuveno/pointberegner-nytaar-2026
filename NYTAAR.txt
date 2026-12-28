@@ -1,0 +1,8 @@
+Nytår i stedet for jul.
+
+- Båndet siger "Godt nytår!"
+- Farver: midnatsblå, champagne og guld. Raketter eksploderer i toppen.
+- Raketterne ligger bag indholdet, fanger ikke klik, og er slået fra ved udskrift og reduceret animation.
+- Ingen ændringer i beregninger, point, priser eller data.
+
+Netlify: Pak zip-filen ud og upload mappen, så index.html ligger i roden.

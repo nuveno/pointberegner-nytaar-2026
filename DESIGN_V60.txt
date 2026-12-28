@@ -1,0 +1,10 @@
+V60 – nyt design, 21. oktober 2026
+
+Grundlag: pointberegner_V60_STREAMING_FINPUDSNING.zip
+Logo og baggrund hentet fra Søren Andersen.pptx.
+Grøn #00DC00, mørk #141414, grå baggrund #E1E1D8.
+Fælles design på Play/Bland Selv, Sport, Faste pakker og Streaming.
+Ingen ændringer i JavaScript, beregninger eller priser. Ingen Disney+-prisændring.
+PowerPoint-skriften youNik medfølger ikke som webfont; eksisterende skrifttype bevares.
+
+Netlify: Pak ZIP ud og upload hele mappen med index.html i roden.

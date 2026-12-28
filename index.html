@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="da">
+<head>
+<!-- Google Analytics 4 – aktiveres kun efter samtykke -->
+<script src="analytics-config.js?v=43"></script>
+<script src="analytics.js?v=43"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouSee Play – kanal- og prisberegner</title>
+
+<meta name="theme-color" content="#0c1430">
+
+<meta name="description" content="Uofficiel beregner til YouSee Play point, kanaler og streamingtjenester.">
+
+<!-- Social / Teams link preview -->
+<link rel="canonical" href="https://pointberegner.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:site_name" content="youSee play point beregner">
+<meta property="og:title" content="youSee play point beregner">
+<meta property="og:description" content="Lavet af Søren Andersen M92269">
+<meta property="og:url" content="https://pointberegner.netlify.app/">
+<meta property="og:image" content="https://pointberegner.netlify.app/social-preview.png">
+<meta property="og:image:secure_url" content="https://pointberegner.netlify.app/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="youSee play point beregner - Lavet af Søren Andersen M92269">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="youSee play point beregner">
+<meta name="twitter:description" content="Lavet af Søren Andersen M92269">
+<meta name="twitter:image" content="https://pointberegner.netlify.app/social-preview.png">
+
+<style>
+:root{
+  --purple:#6532d6;
+  --purple2:#7b4be7;
+  --purple3:#eee8ff;
+  --ink:#15151a;
+  --muted:#6e6b78;
+  --line:#e7e4ec;
+  --bg:#f6f5f8;
+  --card:#fff;
+  --ok:#16835d;
+  --shadow:0 8px 28px rgba(31,20,57,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1380px;margin:auto;height:68px;padding:0 22px;display:flex;align-items:center;gap:20px}
+.brand{font-weight:900;font-size:26px;letter-spacing:-1.2px;color:var(--purple);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-badge{font-size:11px;font-weight:800;letter-spacing:.4px;background:var(--purple3);padding:5px 8px;border-radius:999px}
+.search{margin-left:auto;position:relative;width:min(430px,45vw)}
+.search input{width:100%;border:1px solid var(--line);background:#f8f7fa;border-radius:999px;padding:11px 42px 11px 16px;outline:none}
+.search input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(101,50,214,.10)}
+.search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.hero{background:linear-gradient(135deg,#fff 0%,#f1ecff 55%,#e9e0ff 100%);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1380px;margin:auto;padding:48px 22px 42px;display:grid;grid-template-columns:1.5fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #ded7f8;padding:7px 11px;border-radius:999px;color:var(--purple);font-size:13px;font-weight:800}
+h1{font-size:clamp(38px,5vw,68px);line-height:.98;letter-spacing:-3px;margin:16px 0 15px;max-width:820px}
+.hero p{max-width:740px;font-size:18px;line-height:1.55;color:#514c5c;margin:0}
+.hero-card{background:#fff;border:1px solid #e1d8fb;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.hero-card .big{font-size:46px;font-weight:900;letter-spacing:-2px}
+.hero-card .small{color:var(--muted);line-height:1.45}
+.hero-rule{height:1px;background:var(--line);margin:18px 0}
+.wrap{max-width:1380px;margin:auto;padding:28px 22px 80px;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:26px;align-items:start}
+.filters{display:flex;gap:9px;overflow:auto;padding:0 0 14px;scrollbar-width:none;position:sticky;top:68px;z-index:30;background:linear-gradient(var(--bg) 78%,rgba(246,245,248,0))}
+.filters::-webkit-scrollbar{display:none}
+.filter{border:1px solid var(--line);background:#fff;color:#3c3944;border-radius:999px;padding:10px 14px;font-weight:750;white-space:nowrap}
+.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.category{margin:15px 0 36px;scroll-margin-top:130px}
+.category-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:13px}
+.category h2{font-size:27px;letter-spacing:-.7px;margin:0}
+.category-count{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card{position:relative;min-height:208px;background:#fff;border:2px solid transparent;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(30,20,50,.04);display:flex;flex-direction:column;transition:.18s ease;overflow:hidden}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,20,50,.10)}
+.card.selected{border-color:var(--purple);box-shadow:0 8px 25px rgba(101,50,214,.12)}
+.card.included-card{background:#fbfbfc}
+.logo-box{height:99px;display:flex;align-items:center;justify-content:center;padding:4px 7px}
+.logo-box img{max-width:100%;max-height:88px;object-fit:contain}
+.logo-fallback{display:none;align-items:center;justify-content:center;width:100%;height:100%;font-weight:900;font-size:22px;text-align:center}
+.card-footer{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-top:auto}
+.card-name{font-weight:790;font-size:15px;line-height:1.2}
+.points{font-size:13px;font-weight:850;background:#f2eff7;padding:7px 9px;border-radius:999px;white-space:nowrap}
+.card.selected .points{background:var(--purple3);color:var(--purple)}
+.select-btn{position:absolute;inset:0;border:0;background:transparent;border-radius:16px}
+.check{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;display:none;align-items:center;justify-content:center;font-weight:900;box-shadow:0 3px 9px rgba(101,50,214,.28)}
+.card.selected .check{display:flex}
+.variant-note{position:absolute;left:12px;top:12px;background:#fff;border:1px solid var(--line);font-size:11px;font-weight:800;padding:5px 7px;border-radius:999px}
+.side{position:sticky;top:90px}
+.summary{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.summary-top{padding:20px 20px 15px;background:linear-gradient(145deg,#17151b,#2c2833);color:#fff}
+.summary-title{display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:18px}
+.summary-count{font-size:12px;background:rgba(255,255,255,.12);padding:5px 8px;border-radius:999px}
+.total-points{font-size:54px;line-height:1;font-weight:950;letter-spacing:-3px;margin:16px 0 2px}
+.total-points span{font-size:16px;letter-spacing:0;font-weight:700;color:#bbb4c6}
+.summary-body{padding:18px 20px 20px}
+.price-row{display:flex;justify-content:space-between;gap:15px;align-items:baseline;margin:5px 0}
+.price{font-size:29px;font-weight:950;letter-spacing:-1px;color:var(--purple)}
+.subtle{font-size:13px;color:var(--muted);line-height:1.5}
+.plan{margin:15px 0;background:#f6f2ff;border-radius:14px;padding:12px 13px}
+.plan strong{display:block;margin-bottom:3px}
+.equipment-box{margin:12px 0 2px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.equipment-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;background:#f8f7fa;border-bottom:1px solid var(--line)}
+.equipment-head strong{font-size:13px}
+.equipment-total{font-size:12px;font-weight:900;color:var(--purple);white-space:nowrap}
+.equipment-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 12px}
+.equipment-row + .equipment-row{border-top:1px solid var(--line)}
+.equipment-name{font-size:13px;font-weight:850}
+.equipment-price{font-size:11px;color:var(--muted);margin-top:2px}
+.equipment-stepper{display:grid;grid-template-columns:30px 32px 30px;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.equipment-stepper button{height:30px;border:0;background:#f2eff6;color:#292630;font-weight:950;font-size:16px;line-height:1}
+.equipment-stepper button:hover{background:#e9e5ef}
+.equipment-stepper output{text-align:center;font-size:12px;font-weight:900}
+.selection-list{border-top:1px solid var(--line);margin-top:14px;padding-top:11px;max-height:280px;overflow:auto}
+.sel{display:flex;gap:10px;align-items:center;padding:8px 0}
+.sel img{width:35px;height:35px;object-fit:contain;background:#fafafa;border-radius:8px}
+.sel-text{min-width:0;flex:1}
+.sel-name{font-weight:750;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sel-detail{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sel-point{font-size:12px;font-weight:850}
+.remove{border:0;background:#f1eff4;width:26px;height:26px;border-radius:50%;font-weight:900}
+.summary-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.action{border:0;border-radius:12px;padding:11px 12px;font-weight:850}
+.action.primary{background:var(--purple);color:#fff}
+.action.secondary{background:#f2eff6;color:#292630}
+.notice{margin-top:12px;border:1px solid #ded9e6;background:#fff;border-radius:14px;padding:12px 13px;font-size:12px;line-height:1.5;color:#5e5967}
+.discount{display:flex;justify-content:space-between;color:var(--ok);font-size:12px;font-weight:800;margin-top:8px}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+.modal-backdrop{position:fixed;inset:0;background:rgba(12,10,17,.58);display:none;align-items:center;justify-content:center;padding:18px;z-index:80}
+.modal-backdrop.open{display:flex}
+.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:24px;box-shadow:0 25px 80px rgba(0,0,0,.28)}
+.modal-head{position:sticky;top:0;background:#fff;z-index:2;display:flex;gap:15px;align-items:center;padding:19px 20px;border-bottom:1px solid var(--line)}
+.modal-head img{width:70px;height:48px;object-fit:contain}
+.modal-head h3{margin:0;font-size:22px}
+.modal-close{margin-left:auto;width:38px;height:38px;border:0;background:#f1eff3;border-radius:50%;font-size:20px}
+.modal-body{padding:16px 20px 22px}
+.option{border:1px solid var(--line);border-radius:15px;padding:14px;margin:9px 0;display:flex;align-items:center;gap:11px;transition:.15s}
+.option:hover{border-color:#c8b7fb;background:#fcfaff}
+.option input{accent-color:var(--purple);width:19px;height:19px}
+.option-main{flex:1}
+.option-name{font-weight:820}
+.option-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.option-point{font-weight:900;white-space:nowrap}
+.addon{background:#f8f6fc}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}
+.modal-actions button{border:0;border-radius:13px;padding:13px;font-weight:900}
+.modal-save{background:var(--purple);color:#fff}
+.modal-remove{background:#f2eff5}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#17151b;color:#fff;border-radius:999px;padding:10px 15px;font-size:13px;font-weight:780;opacity:0;pointer-events:none;transition:.2s;z-index:100}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-summary{display:none;position:fixed;bottom:0;left:0;right:0;z-index:55;background:#17151b;color:#fff;padding:11px 15px;border-top:1px solid #2e2934;align-items:center;justify-content:space-between;gap:12px}
+.mobile-summary .mpts{font-size:20px;font-weight:900}
+.mobile-summary .mprice{font-size:13px;color:#cfc9d7}
+.mobile-summary button{border:0;background:var(--purple);color:#fff;border-radius:10px;padding:10px 14px;font-weight:850}
+.no-results{display:none;text-align:center;padding:70px 15px;color:var(--muted)}
+@media(max-width:1150px){.grid{grid-template-columns:repeat(3,1fr)}.wrap{grid-template-columns:minmax(0,1fr) 320px}}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}.hero-card{display:none}.wrap{display:block}.side{display:block;position:static;margin-top:24px}.grid{grid-template-columns:repeat(3,1fr)}
+  .mobile-summary{display:flex}.wrap{padding-bottom:110px}
+}
+@media(max-width:670px){
+  .topbar-inner{height:auto;min-height:66px;flex-wrap:wrap;padding:11px 14px}.brand{font-size:23px}.search{order:3;width:100%;margin:0}
+  .hero-inner{padding:32px 15px 30px}h1{letter-spacing:-2px}.hero p{font-size:16px}.wrap{padding:18px 12px 105px}.filters{top:110px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{min-height:178px;padding:12px;border-radius:15px}.logo-box{height:82px}.logo-box img{max-height:72px}
+  .category h2{font-size:23px}.card-name{font-size:13px}.points{font-size:11px;padding:6px 7px}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.card{min-height:168px}}
+
+/* ===== 2026 redesign + layout fixes ===== */
+:root{
+  --purple:#7138d8;
+  --purple-dark:#5420b5;
+  --purple-light:#f0e8ff;
+  --ink:#1d1922;
+  --muted:#736d7c;
+  --line:#e7e1ed;
+  --bg:#f7f5f9;
+}
+body{
+  background:
+    radial-gradient(circle at 12% 0%, rgba(113,56,216,.08), transparent 27rem),
+    linear-gradient(180deg,#fbfaff 0%,#f7f5f9 38%,#f5f3f7 100%);
+}
+.topbar{
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(14px);
+  box-shadow:0 5px 24px rgba(48,28,72,.06);
+}
+.topbar-inner{
+  max-width:1420px;
+  min-height:74px;
+  height:auto;
+  padding:10px 24px;
+}
+.brand-wrap{display:flex;flex-direction:column;gap:1px;min-width:max-content}
+.brand{font-size:29px;color:var(--purple);font-weight:950;letter-spacing:-1.6px}
+.brand-badge{
+  font-size:10px;
+  background:linear-gradient(135deg,#f1ebff,#fbf9ff);
+  border:1px solid #ded1fb;
+  color:#6331c5;
+  padding:5px 8px;
+}
+.creator{
+  font-size:11px;
+  line-height:1.2;
+  font-weight:750;
+  color:#8a8292;
+  letter-spacing:.08px;
+  margin-left:1px;
+}
+.search input{
+  background:#f8f6fa;
+  border-color:#e3dce9;
+  padding-top:12px;
+  padding-bottom:12px;
+}
+.hero{
+  background:
+    radial-gradient(circle at 83% 20%, rgba(121,69,226,.20), transparent 18rem),
+    linear-gradient(135deg,#fff 0%,#f8f3ff 48%,#eee4ff 100%);
+}
+.hero-inner{max-width:1420px;padding:54px 24px 48px}
+.eyebrow{
+  border-color:#d9cafb;
+  box-shadow:0 4px 15px rgba(73,42,119,.05);
+}
+.hero-card{
+  border-radius:28px;
+  background:linear-gradient(180deg,#fff,#fcfaff);
+  border-color:#dfd3f7;
+  box-shadow:0 18px 48px rgba(74,41,127,.13);
+}
+.wrap{
+  max-width:1420px;
+  padding:30px 24px 100px;
+  grid-template-columns:minmax(0,1fr) 340px;
+  gap:30px;
+}
+.wrap>section{min-width:0}
+
+/* Category navigation: visible and horizontally scrollable */
+.filters{
+  display:flex;
+  flex-wrap:nowrap;
+  gap:10px;
+  width:100%;
+  max-width:100%;
+  overflow-x:auto !important;
+  overflow-y:hidden;
+  padding:4px 5px 16px 1px;
+  position:sticky;
+  top:74px;
+  z-index:30;
+  scrollbar-width:thin !important;
+  scrollbar-color:#baa5e7 transparent;
+  background:linear-gradient(180deg,rgba(247,245,249,.99) 0%,rgba(247,245,249,.96) 76%,rgba(247,245,249,0) 100%);
+  -webkit-overflow-scrolling:touch;
+}
+.filters::-webkit-scrollbar{display:block !important;height:6px}
+.filters::-webkit-scrollbar-track{background:transparent}
+.filters::-webkit-scrollbar-thumb{background:#baa5e7;border-radius:999px}
+.filter{
+  flex:0 0 auto;
+  padding:10px 16px;
+  font-weight:800;
+  border-color:#e4deea;
+  box-shadow:0 3px 12px rgba(47,31,67,.04);
+  transition:.16s ease;
+}
+.filter:hover{transform:translateY(-1px);border-color:#cdbcf0}
+.filter.active{
+  color:#fff;
+  background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+  border-color:transparent;
+  box-shadow:0 8px 20px rgba(113,56,216,.22);
+}
+
+.category{margin-bottom:42px}
+.category h2{font-size:29px;color:#211b29}
+.grid{gap:14px}
+.card{
+  min-height:212px;
+  border:1px solid #ebe5f0;
+  border-radius:21px;
+  background:linear-gradient(180deg,#fff 0%,#fdfcff 100%);
+  box-shadow:0 5px 18px rgba(48,30,69,.055);
+}
+.card:hover{
+  transform:translateY(-3px);
+  border-color:#d9ccf2;
+  box-shadow:0 14px 31px rgba(55,35,83,.11);
+}
+.card.selected{
+  border:2px solid var(--purple);
+  background:linear-gradient(180deg,#fff,#fbf8ff);
+  box-shadow:0 12px 30px rgba(113,56,216,.15);
+}
+.points{background:#f3eff8}
+.card.selected .points{background:#eee5ff;color:#652bc7}
+
+/* Sidebar must never cover the content */
+.side{
+  position:sticky;
+  top:94px;
+  min-width:0;
+}
+.summary{
+  border-radius:26px;
+  border-color:#e2dbea;
+  box-shadow:0 18px 44px rgba(55,33,83,.12);
+}
+.summary-top{
+  background:linear-gradient(135deg,#26182f 0%,#5123aa 55%,#7439da 100%);
+  padding:23px 21px 18px;
+}
+.price{color:#6730cd}
+.plan{background:linear-gradient(135deg,#f5f0ff,#faf8ff)}
+.action.primary{background:linear-gradient(135deg,#7138d8,#5722ba)}
+.notice{background:#fcfbfd;border-color:#e7e1ed}
+
+/* At widths where sidebar starts becoming intrusive, move it below content.
+   The fixed bottom summary stays available. */
+@media(max-width:1100px){
+  .wrap{display:block}
+  .side{
+    display:block;
+    position:static;
+    margin-top:28px;
+    max-width:700px;
+  }
+  .mobile-summary{display:flex}
+  .wrap{padding-bottom:115px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.mobile-summary{
+  background:linear-gradient(135deg,#26182f,#5423ad 58%,#7138d8);
+  box-shadow:0 -10px 30px rgba(42,23,62,.18);
+  border-top-color:rgba(255,255,255,.10);
+}
+.mobile-summary button{
+  background:#fff;
+  color:#5b26ba;
+}
+@media(max-width:670px){
+  .topbar-inner{padding:10px 14px}
+  .brand{font-size:24px}
+  .creator{font-size:10px}
+  .filters{top:117px}
+  .hero-inner{padding:34px 15px 31px}
+}
+
+
+/* Kun til nye funktioner: tilbudsmail + 3 knapper */
+.offer-actions{grid-template-columns:1fr 1fr}
+.offer-actions .offer-btn{grid-column:1/-1}
+.offer-mail-box{
+  width:100%;
+  min-height:310px;
+  resize:vertical;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+  font:inherit;
+  line-height:1.5;
+  background:#fbfafc;
+  color:var(--ink);
+  outline:none;
+}
+.offer-mail-box:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(101,50,214,.10);
+}
+.offer-copy-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:12px;
+}
+.offer-copy-row button{
+  border:0;
+  border-radius:13px;
+  padding:12px;
+  font-weight:900;
+}
+.offer-copy-btn{background:var(--purple);color:#fff}
+.offer-close-btn{background:#f2eff5;color:var(--ink)}
+
+
+/* Overlap-advarsel */
+.overlap-warning{
+  display:none;
+  margin:12px 0 2px;
+  padding:11px 12px;
+  border:1px solid #ead8a2;
+  background:#fffaf0;
+  border-radius:12px;
+  color:#6c5521;
+  font-size:12px;
+  line-height:1.45;
+}
+.overlap-warning.show{display:block}
+.overlap-warning strong{color:#4c3c18}
+
+
+/* Feedback / fejl */
+.feedback-fab{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:54;
+  border:0;
+  border-radius:999px;
+  padding:11px 15px;
+  background:linear-gradient(135deg,#7138d8,#5722ba);
+  color:#fff;
+  font-weight:850;
+  box-shadow:0 10px 28px rgba(75,37,145,.24);
+  cursor:pointer;
+  transition:.16s ease;
+}
+.feedback-fab:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(75,37,145,.30)}
+.feedback-form{display:grid;gap:12px}
+.feedback-field{display:grid;gap:6px}
+.feedback-field label{font-size:12px;font-weight:850;color:#4f4859}
+.feedback-field input,
+.feedback-field textarea{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px 13px;
+  background:#fbfafc;
+  color:var(--ink);
+  outline:none;
+  font:inherit;
+}
+.feedback-field input:focus,
+.feedback-field textarea:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(101,50,214,.10);
+}
+.feedback-field textarea{min-height:145px;resize:vertical}
+.feedback-submit{
+  border:0;
+  border-radius:13px;
+  padding:12px 14px;
+  font-weight:900;
+  background:linear-gradient(135deg,#7138d8,#5722ba);
+  color:#fff;
+}
+.feedback-success{
+  display:none;
+  padding:12px 13px;
+  border-radius:12px;
+  background:#effaf5;
+  border:1px solid #ccebdd;
+  color:#236148;
+  font-size:13px;
+  line-height:1.45;
+}
+.feedback-success.show{display:block}
+.feedback-honeypot{position:absolute!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;height:1px!important;width:1px!important;margin:-1px!important;padding:0!important;border:0!important}
+@media(max-width:1040px){
+  .feedback-fab{bottom:78px;right:14px}
+}
+
+
+/* YouSee Play / Bland Selv LEGACY faner */
+.mode-switch-wrap{
+  margin:0 0 16px;
+}
+.mode-tabs{
+  display:inline-flex;
+  gap:5px;
+  padding:5px;
+  background:#ece7f2;
+  border:1px solid #e1d9e8;
+  border-radius:16px;
+  box-shadow:0 4px 14px rgba(50,32,72,.05);
+}
+.mode-tab{
+  border:0;
+  border-radius:12px;
+  padding:11px 18px;
+  background:transparent;
+  color:#5e5867;
+  font-weight:900;
+  transition:.16s ease;
+  white-space:nowrap;
+}
+.mode-tab:hover{background:rgba(255,255,255,.65)}
+.mode-tab.active{
+  color:#fff;
+  background:linear-gradient(135deg,#7138d8,#5722ba);
+  box-shadow:0 7px 18px rgba(91,38,184,.20);
+}
+.mode-info{
+  display:none;
+  margin-top:10px;
+  max-width:850px;
+  padding:10px 12px;
+  border:1px solid #ded3f2;
+  background:#faf7ff;
+  border-radius:12px;
+  color:#685f73;
+  font-size:12px;
+  line-height:1.5;
+}
+.mode-info.show{display:block}
+.legacy-unknown{
+  color:#83798c !important;
+  background:#f3f0f5 !important;
+}
+@media(max-width:670px){
+  .mode-tabs{display:flex;width:100%}
+  .mode-tab{flex:1;padding:10px 9px;font-size:12px}
+}
+
+
+/* ===== YouSee green theme experiment ===== */
+:root{
+  --purple:#00d639;
+  --purple-dark:#00b82f;
+  --purple2:#00c534;
+  --purple3:#eaffef;
+  --purple4:#d8f9df;
+  --ink:#111111;
+  --muted:#6d6d6d;
+  --line:#e8e6e1;
+  --bg:#ffffff;
+  --card:#fbf8f1;
+  --ok:#00a82c;
+  --shadow:0 10px 30px rgba(0,0,0,.07);
+  --shadow-soft:0 5px 16px rgba(0,0,0,.05);
+}
+body{background:#fff;color:#111}
+.topbar{background:rgba(255,255,255,.98);border-bottom:1px solid #e8e8e8;box-shadow:none}
+.brand{color:#111 !important;letter-spacing:-1.4px}
+.brand::before{content:"";width:16px;height:16px;border-radius:4px;background:#00d639;display:inline-block;transform:rotate(5deg);margin-right:2px;box-shadow:0 2px 6px rgba(0,214,57,.18)}
+.brand-badge{color:#111;background:#eaffef;border:1px solid #bcefc8}
+.creator{color:#7c7c7c}
+.search input{background:#fff;border-color:#dedede}
+.search input:focus{border-color:#00d639;box-shadow:0 0 0 3px rgba(0,214,57,.12)}
+.hero{background:#fff;border-bottom:1px solid #ececec}
+.hero-inner{padding-top:48px;padding-bottom:45px}
+.eyebrow{color:#111;background:#fff;border-color:#ccefd5;box-shadow:none}
+.hero p{color:#555}
+.hero-card{background:#fff;border:1px solid #e7e7e7;box-shadow:0 12px 34px rgba(0,0,0,.07)}
+.hero-card .big{color:#111}
+.hero-rule{background:#e7e7e7}
+.wrap{background:#fff}
+.filters{background:linear-gradient(180deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.96) 75%,rgba(255,255,255,0) 100%);scrollbar-color:#b8b8b8 transparent}
+.filters::-webkit-scrollbar-thumb{background:#b8b8b8}
+.filter{background:#fff;border-color:#dfdfdf;color:#222;box-shadow:none}
+.filter:hover{border-color:#bdbdbd;background:#fafafa}
+.filter.active{color:#111;background:#00d639;border-color:#00d639;box-shadow:0 5px 14px rgba(0,214,57,.18)}
+.mode-tabs{background:#f4f4f2;border-color:#e4e4e1;box-shadow:none}
+.mode-tab{color:#444}
+.mode-tab:hover{background:#fff}
+.mode-tab.active{color:#111;background:#00d639;box-shadow:0 5px 14px rgba(0,214,57,.18)}
+.mode-info{background:#f7fbf7;border-color:#d7eadb;color:#58625a}
+.card,.card.included-card{background:#fbf8f1;border:1px solid #efebe3;box-shadow:none}
+.card:hover{border-color:#ddd8cd;box-shadow:0 8px 22px rgba(0,0,0,.07)}
+.card.selected{border:2px solid #00d639;background:#f4fff6;box-shadow:0 8px 22px rgba(0,214,57,.11)}
+.points{background:#f0ece4;color:#111}
+.card.selected .points{background:#dff9e5;color:#0c7c2b}
+.check{background:#00d639;color:#111;box-shadow:0 3px 9px rgba(0,214,57,.25)}
+.variant-note{background:#fff;border-color:#dfdfdf;color:#222}
+.summary{border-color:#e5e5e5;box-shadow:0 14px 36px rgba(0,0,0,.09)}
+.summary-top{background:#161616;color:#fff;border-bottom:4px solid #00d639}
+.summary-count{background:rgba(255,255,255,.12)}
+.total-points{color:#fff}
+.price{color:#00a82c}
+.plan{background:#f4fbf5;border:1px solid #dff0e2}
+.action.primary,.offer-copy-btn,.feedback-submit{background:#00d639 !important;color:#111 !important}
+.action.primary:hover,.offer-copy-btn:hover,.feedback-submit:hover{background:#00c533 !important}
+.action.secondary,.offer-close-btn{background:#f1f1f1;color:#222}
+.notice{background:#fafafa;border-color:#e6e6e6}
+.discount{color:#008c26}
+.modal{border:1px solid #e6e6e6}
+.option:hover{border-color:#aeeabb;background:#f7fff9}
+.option input{accent-color:#00d639}
+.modal-save{background:#00d639 !important;color:#111 !important}
+.feedback-fab{background:#00d639;color:#111;box-shadow:0 10px 24px rgba(0,214,57,.20)}
+.feedback-fab:hover{box-shadow:0 12px 28px rgba(0,214,57,.25)}
+.feedback-field input:focus,.feedback-field textarea:focus,.offer-mail-box:focus{border-color:#00d639;box-shadow:0 0 0 3px rgba(0,214,57,.12)}
+.mobile-summary{background:#161616;border-top:4px solid #00d639;box-shadow:0 -8px 26px rgba(0,0,0,.16)}
+.mobile-summary button{background:#00d639;color:#111}
+.overlap-warning{background:#fffaf0}
+.legacy-unknown{background:#f2f2f2 !important;color:#777 !important}
+
+
+</style>
+<link rel="stylesheet" href="smooth.css?v=31">
+<link rel="stylesheet" href="navigation.css?v=32">
+<link rel="icon" type="image/svg+xml" href="brand/yousee-mark.svg">
+<link rel="apple-touch-icon" href="brand/yousee-mark.svg">
+<link rel="stylesheet" href="polish.css?v=35">
+<link rel="stylesheet" href="fixed-navigation.css?v=60">
+<link rel="stylesheet" href="streaming-prices.css?v=62">
+<link rel="stylesheet" href="larger-logos.css?v=53">
+<link rel="stylesheet" href="brand/brand-v60.css?v=20261021d">
+<script src="data/catalog.js?v=20261021s"></script>
+<link rel="stylesheet" href="brand/newyear-2026.css?v=20261228n">
+<script src="brand/fireworks.js?v=20261228n" defer></script>
+</head>
+<body><div class="nye-ribbon" aria-hidden="true"><span>✦ &nbsp; Godt nytår! &nbsp; ✦</span></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <div class="brand"><img class="brand-logo" src="brand/yousee-logo.svg" alt="YouSee" width="145" height="28"> <span class="brand-badge">PLAY BEREGNER</span></div>
+      <div class="creator">Lavet af Søren Andersen M92269</div>
+    </div>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Søg efter fx Netflix, TV 2, sport..." aria-label="Søg">
+      <span class="search-icon">⌕</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">● YouSee Play kanalberegner</span>
+      <h1 id="heroMainTitle">Hvad vil du se?</h1>
+      <p id="heroMainText">Vælg indhold, og se dine point og estimerede månedspris.</p>
+    </div>
+    <div class="hero-card" id="heroPriceCard">
+      <div class="small">YouSee Play starter ved</div>
+      <div class="big">329 kr.</div>
+      <div class="small">for de første 10 point</div>
+      <div class="hero-rule"></div>
+      <div class="small"><strong>+10 kr./md.</strong> pr. ekstra point. Beregneren tager automatisk højde for minimum 10 point.</div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section>
+    <div class="mode-switch-wrap">
+      <div class="mode-tabs tool-tabs" aria-label="Vælg beregnertype"><button class="mode-tab active" id="modePlayBtn" data-mode="play" type="button">YouSee Play</button>
+<button type="button" onclick="location.href='streaming/index.html'">YouSee Streaming <span class="tab-meta stream-new">NYHED</span></button>
+<button class="mode-tab" id="modeLegacyBtn" data-mode="legacy" type="button">Bland Selv <span class="tab-meta">LEGACY</span></button>
+<button class="mode-tab" id="modeSportBtn" type="button">Sport hjælp</button>
+<button type="button" onclick="location.href='faste-pakker/index.html'">Faste pakker</button></div>
+      <div class="mode-info" id="modeInfo">
+        Bland Selv beregner kun point. Din månedspris fremgår af kundens aftale.
+      </div>
+      
+
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="content"></div>
+    <div class="no-results" id="noResults">Ingen kanaler eller tjenester matcher din søgning.</div>
+  </section>
+
+  <aside class="side" id="summaryAnchor">
+    <div class="summary">
+      <div class="summary-top">
+        <div class="summary-title"><span id="summaryTitleText">Din pakke</span> <span class="summary-count" id="summaryCount">0 valgt</span></div>
+        <div class="price-row" id="priceRow"><span><strong>Estimeret månedspris</strong></span><span class="price" id="price">329 kr.</span></div>
+        <div class="subtle" id="priceSubtle">pr. måned inkl. minimum 10 YouSee Play-point.</div>
+        <div class="total-points"><span id="pointNumber">0</span> <span>point</span></div>
+      </div>
+      <div class="summary-body">
+
+        <div class="plan" id="planBox"></div>
+
+        <div class="equipment-box" id="equipmentBox">
+          <div class="equipment-head">
+            <strong>Ekstra udstyr</strong>
+            <span class="equipment-total" id="equipmentTotal">+0 kr./md.</span>
+          </div>
+          <div class="equipment-row">
+            <div>
+              <div class="equipment-name">Streamer / TV-boks</div>
+              <div class="equipment-price">+30 kr./md. pr. stk.</div>
+            </div>
+            <div class="equipment-stepper" aria-label="Antal ekstra streamere eller TV-bokse">
+              <button type="button" id="streamerMinus" aria-label="Fjern én streamer eller TV-boks">−</button>
+              <output id="streamerCount" aria-live="polite">0</output>
+              <button type="button" id="streamerPlus" aria-label="Tilføj én streamer eller TV-boks">+</button>
+            </div>
+          </div>
+          <div class="equipment-row">
+            <div>
+              <div class="equipment-name">Audio</div>
+              <div class="equipment-price">+50 kr./md. pr. stk.</div>
+            </div>
+            <div class="equipment-stepper" aria-label="Antal Audio-enheder">
+              <button type="button" id="audioMinus" aria-label="Fjern én Audio-enhed">−</button>
+              <output id="audioCount" aria-live="polite">0</output>
+              <button type="button" id="audioPlus" aria-label="Tilføj én Audio-enhed">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="discount" id="discountRow" style="display:none"></div>
+        <div class="selection-list" id="selectionList"></div>
+        <div class="overlap-warning" id="overlapWarning"></div>
+        <div class="summary-actions">
+          <button class="action secondary" title="Ryd kundens valg i alle tre faner" onclick="newCustomer()">Ny kunde</button>
+          <button class="action primary" id="copyBtn">Kopiér oversigt</button>
+          
+          <button class="action secondary direct-provider-btn" id="providerPriceOpen" type="button">Se pris direkte hos udbyder</button>
+        </div>
+        <div class="notice"><strong>Bemærk:</strong> Dette er en uofficiel kanal- og pointberegner lavet af <strong>Søren Andersen M92269</strong>. Point og priser er sat ud fra YouSees kanaloversigt pr. 4. september 2026. Foreningspriser og særlige aftaler kan afvige.</div>
+      </div>
+    </div>
+</aside>
+<p class="rights-check-date"><span data-rights-review></span></p></main>
+
+<div class="mobile-summary">
+  <div><div class="mpts" id="mPoints">0 point</div><div class="mprice" id="mPrice">329 kr./md.</div></div>
+  <button id="mobileShow">Se valgte</button>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <img id="modalLogo" alt="">
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" id="modalClose" aria-label="Luk">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="modalOptions"></div>
+      <div id="modalAddon"></div>
+      <div class="modal-actions">
+        <button class="modal-remove" id="modalRemove">Fjern</button>
+        <button class="modal-save" id="modalSave">Gem valg</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal-backdrop direct-price-backdrop" id="providerPriceModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="providerPriceModalTitle">
+  <div class="direct-price-modal">
+    <div class="direct-price-modal-head">
+      <div>
+        <div class="direct-price-kicker">STREAMINGPRISER</div>
+        <h3 id="providerPriceModalTitle">Priser hos udbyderne</h3>
+        <p>Normalpriser pr. måned. Kampagne- og intropriser er ikke med.</p>
+      </div>
+      <button class="modal-close" id="providerPriceModalClose" type="button" aria-label="Luk">×</button>
+    </div>
+    <div class="direct-price-modal-body">
+      <div id="providerPriceComparison"></div>
+      <div class="direct-price-grid" id="providerPriceGrid"></div>
+      <details class="direct-price-foot"><summary>Om priserne</summary><p>
+        <strong>Bemærk:</strong> Kampagner, årsbetaling, partneraftaler og intropriser kan være billigere. Sammenligningen bruger almindelig løbende månedspris. Nick+, BBC Nordic+ og National Geographic Now er ikke med. Priserne hentes ikke live. Åbn udbyderen for at kontrollere aktuelle vilkår.</p>
+      </details>
+    </div>
+  </div>
+</div>
+
+<iframe name="feedbackTarget" id="feedbackTarget" style="display:none" title="Feedback submission"></iframe>
+<div class="modal-backdrop" id="feedbackModalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 style="margin:0">Feedback eller fejl</h3>
+        <div class="subtle">Send gerne en kort beskrivelse, så siden kan blive endnu bedre.</div>
+      </div>
+      <button class="modal-close" id="feedbackModalClose" type="button" aria-label="Luk">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="feedback-success" id="feedbackSuccess">
+        Tak! Din besked er sendt.
+      </div>
+
+      <form
+        class="feedback-form"
+        id="feedbackForm"
+        name="pointberegner-feedback"
+        method="POST"
+        action="/"
+        target="feedbackTarget"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <input type="hidden" name="form-name" value="pointberegner-feedback">
+        <input type="hidden" name="side" value="Hovedberegner">
+        <input type="hidden" name="version" value="V48 KOPI INKLUDEREDE">
+        <input type="hidden" name="diagnostik" id="feedbackDiagnostic" value="">
+
+        <p class="feedback-honeypot">
+          <label>Udfyld ikke dette felt: <input name="bot-field"></label>
+        </p>
+
+        <div class="feedback-field">
+          <label for="feedbackName">Navn</label>
+          <input id="feedbackName" name="navn" type="text" autocomplete="name" required placeholder="Dit navn">
+        </div>
+
+        <div class="feedback-field">
+          <label for="feedbackEmail">Mail</label>
+          <input id="feedbackEmail" name="email" type="email" autocomplete="email" required placeholder="din@mail.dk">
+        </div>
+
+        <div class="feedback-field">
+          <label for="feedbackMessage">Besked</label>
+          <textarea id="feedbackMessage" name="besked" required placeholder="Beskriv din feedback eller fejlen..."></textarea>
+        </div>
+
+        <button class="feedback-submit" id="feedbackSubmit" type="submit">Send feedback</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<button class="feedback-fab" id="feedbackBtn" type="button">Feedback / fejl</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const IMG = 'https://images.ctfassets.net/qn2mzafc6iit/';
+const items = window.YS_CATALOG.prices.play.items;
+
+const categories = ['Alle','Streamingtjenester','Sport','Underholdning','Børn','Nyheder','Dokumentar','Livsstil','Altid inkluderet'];
+const legacyPricing = window.YS_CATALOG.prices.bland_selv.point_prices;
+
+const legacyAvailableIds = new Set(Object.keys(legacyPricing));
+
+let activeCategory = 'Alle';
+let activeMode = localStorage.getItem('ysCalcMode') || 'play';
+if(!['play','legacy'].includes(activeMode)) activeMode='play';
+
+function selectedStorageKey(){
+  return activeMode==='legacy' ? 'ysLegacySelected' : 'ysCalcSelected';
+}
+
+function safeStoredJSON(key,fallback){
+  try{
+    const raw=localStorage.getItem(key);
+    if(raw===null) return fallback;
+    const parsed=JSON.parse(raw);
+    return parsed ?? fallback;
+  }catch(e){
+    localStorage.removeItem(key);
+    return fallback;
+  }
+}
+
+function safeSelectedFromStorage(){
+  const parsed=safeStoredJSON(selectedStorageKey(),{});
+  return parsed && typeof parsed==='object' && !Array.isArray(parsed) ? parsed : {};
+}
+
+let selected = safeSelectedFromStorage();
+
+function safeExtrasFromStorage(){
+  const parsed=safeStoredJSON('ysCalcExtras',{streamer:0,audio:0});
+  const obj=parsed && typeof parsed==='object' && !Array.isArray(parsed) ? parsed : {};
+  return {
+    streamer: Math.max(0,Math.min(20,Math.trunc(Number(obj.streamer)||0))),
+    audio: Math.max(0,Math.min(20,Math.trunc(Number(obj.audio)||0)))
+  };
+}
+
+let extraEquipment = safeExtrasFromStorage();
+
+function saveExtraEquipment(){
+  try{ localStorage.setItem('ysCalcExtras',JSON.stringify(extraEquipment)); }catch(e){}
+}
+
+function equipmentMonthly(){
+  return (extraEquipment.streamer*window.YS_CATALOG.prices.play.equipment_monthly_dkk.streamer_or_tv_box) + (extraEquipment.audio*window.YS_CATALOG.prices.play.equipment_monthly_dkk.audio);
+}
+
+function totalMonthlyPrice(points=totalPoints()){
+  return priceForPoints(points) + equipmentMonthly();
+}
+
+function changeEquipment(type,delta){
+  if(activeMode!=='play' || !Object.prototype.hasOwnProperty.call(extraEquipment,type)) return;
+  const next=Math.max(0,Math.min(20,extraEquipment[type]+delta));
+  if(next===extraEquipment[type]) return;
+  extraEquipment[type]=next;
+  saveExtraEquipment();
+  renderSummary();
+}
+
+let modalItem = null;
+let tempOption = null;
+let tempAddon = false;
+
+function getModeItem(base){
+  if(!base) return null;
+
+  if(activeMode==='play'){
+    if(base.legacyOnly) return null;
+    return base;
+  }
+
+  const override=legacyPricing[base.id];
+  if(!override) return null;
+
+  return {...base,...override};
+}
+
+function itemById(id){
+  const base=items.find(x=>x.id===id);
+  return getModeItem(base);
+}
+
+function sanitizeSelected(){
+  const clean={};
+  for(const [id,raw] of Object.entries(selected||{})){
+    const item=itemById(id);
+    if(!item || item.legacyUnknown || item.included || (item.points===0 && !item.options)) continue;
+    const sel=raw && typeof raw==='object' ? raw : {};
+    if(item.options){
+      let idx=item.options.findIndex(o=>String(o[0]).toLowerCase()===String(sel.option||'').toLowerCase());
+      if(idx<0 && Number.isInteger(sel.optionIndex) && item.options[sel.optionIndex]) idx=sel.optionIndex;
+      if(idx<0) continue;
+      clean[id]={points:item.options[idx][1],optionIndex:idx,option:item.options[idx][0],addon:!!(sel.addon&&item.addon),name:item.name};
+    }else{
+      clean[id]={points:item.points||0,name:item.name};
+    }
+  }
+
+  // Fjern gamle overlap, så gemte valg aldrig kan give dobbelt point efter en tidligere version.
+  if(activeMode==='play' && clean.nickplus){
+    ['nickelodeon','nicktoons','nickjr'].forEach(id=>delete clean[id]);
+  }
+  if(activeMode==='play' && clean.tv2play){
+    const sport=String(clean.tv2play.option||'').includes('Sport');
+    items.filter(i=>i.tv2 && (sport || !['tv2sport','tv2sportx'].includes(i.id))).forEach(i=>delete clean[i.id]);
+  }
+
+  selected=clean;
+  localStorage.setItem(selectedStorageKey(),JSON.stringify(selected));
+}
+sanitizeSelected();
+
+function switchMode(mode){
+  if(mode===activeMode) return;
+
+  localStorage.setItem(selectedStorageKey(),JSON.stringify(selected));
+  activeMode=mode;
+  localStorage.setItem('ysCalcMode',activeMode);
+  selected=safeSelectedFromStorage();
+  sanitizeSelected();
+
+  closeModal();
+  renderModeUI();
+  renderFilters();
+  renderContent();
+  renderSummary();
+}
+
+function renderModeUI(){
+  const legacy=activeMode==='legacy';
+
+  document.getElementById('modePlayBtn').classList.toggle('active',!legacy);
+  document.getElementById('modeLegacyBtn').classList.toggle('active',legacy);
+  document.getElementById('modeInfo').classList.toggle('show',legacy);
+
+  const hero=document.getElementById('heroPriceCard');
+  if(legacy){
+    hero.innerHTML=`
+      <div class="small">Bland Selv – LEGACY</div>
+      <div class="big">Kun point</div>
+      <div class="small">Beregn hvor mange point dine valgte kanaler og tjenester bruger.</div>
+      <div class="hero-rule"></div>
+      <div class="small"><strong>Ingen månedspris beregnes.</strong> LEGACY-fanen bruges kun til pointberegning.</div>
+    `;
+    document.getElementById('summaryTitleText').textContent='Bland Selv – LEGACY';
+    document.getElementById('priceRow').style.display='none';
+    document.getElementById('priceSubtle').style.display='none';
+    document.getElementById('equipmentBox').style.display='none';
+  }else{
+    hero.innerHTML=`
+      <div class="small">YouSee Play starter ved</div>
+      <div class="big">329 kr.</div>
+      <div class="small">for de første 10 point</div>
+      <div class="hero-rule"></div>
+      <div class="small"><strong>+10 kr./md.</strong> pr. ekstra point. Beregneren tager automatisk højde for minimum 10 point.</div>
+    `;
+    document.getElementById('summaryTitleText').textContent='Din pakke';
+    document.getElementById('priceRow').style.display='flex';
+    document.getElementById('priceSubtle').style.display='block';
+    document.getElementById('equipmentBox').style.display='block';
+  }
+}
+
+document.getElementById('modePlayBtn').onclick=()=>switchMode('play');
+document.getElementById('modeLegacyBtn').onclick=()=>switchMode('legacy');
+document.getElementById('modeSportBtn').onclick=()=>{window.location.href='sport/index.html';};
+
+/* Sport – hjælp ligger nu kun på /sport/. Den gamle indlejrede Sport-motor er fjernet for at undgå dobbelt/stale logik. */
+function renderFilters(){
+  const el = document.getElementById('filters');
+  el.innerHTML = categories.map(c=>`<button class="filter ${c===activeCategory?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  el.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;renderFilters();renderContent();});
+}
+
+function pointText(item){
+  if(item.legacyUnknown) return 'Ikke oplyst';
+  if(item.options){
+    const vals=item.options.map(o=>o[1]);
+    return `${Math.min(...vals)}-${Math.max(...vals)} point`;
+  }
+  return item.points===0 ? '0 point' : `${item.points} point`;
+}
+function effectiveItemPoints(item,sel){
+  if(item.options) return (sel?.points||item.options[0][1]) + (sel?.addon?item.addon?.[1]||0:0);
+  return item.points||0;
+}
+function isSelected(id){return !!selected[id]}
+
+function cardHTML(item){
+  item=getModeItem(item);
+  const sel=isSelected(item.id);
+  return `<article class="card ${sel?'selected':''} ${item.included?'included-card':''}" data-id="${item.id}">
+    ${item.options?'<span class="variant-note">flere varianter</span>':''}
+    <span class="check">✓</span>
+    <div class="logo-box"><img src="${item.img}" alt="${item.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="logo-fallback">${item.name}</div></div>
+    <div class="card-footer"><div class="card-name">${item.name}</div><div class="points ${item.legacyUnknown?'legacy-unknown':''}">${item.included?'Inkluderet':pointText(item)}</div></div>
+    <button class="select-btn" aria-label="Vælg ${item.name}" data-id="${item.id}"></button>
+  </article>`;
+}
+
+function renderContent(){
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  const content=document.getElementById('content');
+  let countShown=0;
+  const cats = activeCategory==='Alle'?categories.slice(1):[activeCategory];
+
+  const sourceItems = activeMode==='legacy'
+    ? items.filter(i=>legacyAvailableIds.has(i.id))
+    : items.filter(i=>!i.legacyOnly);
+
+  let html='';
+  for(const cat of cats){
+    let arr=sourceItems.filter(i=>{
+      const modeItem=getModeItem(i);
+      if(!modeItem || modeItem.cat!==cat) return false;
+      return !q || modeItem.name.toLowerCase().includes(q) || cat.toLowerCase().includes(q);
+    });
+
+    if(!arr.length) continue;
+
+    countShown += arr.length;
+    const desc=cat==='Altid inkluderet'?'Følger med uden point':'';
+    html += `<section class="category" id="cat-${cat.replace(/\s/g,'-')}"><div class="category-head"><h2>${cat}</h2><div class="category-count">${desc||arr.length+' valg'}</div></div><div class="grid">${arr.map(cardHTML).join('')}</div></section>`;
+  }
+
+  content.innerHTML=html;
+  document.getElementById('noResults').style.display=countShown?'none':'block';
+  content.querySelectorAll('.select-btn').forEach(btn=>btn.onclick=()=>handleItemClick(itemById(btn.dataset.id)));
+}
+
+
+function tv2PlayIncludesChannel(item){
+  if(activeMode==='legacy') return false;
+  const playSel=selected.tv2play;
+  if(!playSel || !item?.tv2) return false;
+
+  const label=playSel.option||'';
+  const hasSport=label.includes('Sport');
+
+  if(['tv2sport','tv2sportx'].includes(item.id)){
+    return hasSport;
+  }
+  return true;
+}
+
+function overlapReason(item){
+  if(activeMode==='legacy') return '';
+
+  if(item.nick && selected.nickplus){
+    return `${item.name} følger allerede med i Nick+ og behøver ikke vælges separat.`;
+  }
+
+  if(tv2PlayIncludesChannel(item)){
+    return `${item.name} er allerede dækket af dit valgte TV 2 Play-abonnement og behøver ikke vælges separat.`;
+  }
+
+  return '';
+}
+
+function currentOverlapWarnings(){
+  if(activeMode==='legacy') return [];
+
+  const warnings=[];
+
+  if(selected.nickplus){
+    items.filter(i=>selected[i.id] && i.nick).forEach(i=>{
+      warnings.push(`${i.name} er allerede inkluderet via Nick+.`);
+    });
+  }
+
+  if(selected.tv2play){
+    items.filter(i=>selected[i.id] && i.tv2 && tv2PlayIncludesChannel(i)).forEach(i=>{
+      warnings.push(`${i.name} er allerede dækket af TV 2 Play.`);
+    });
+  }
+
+  return [...new Set(warnings)];
+}
+
+function handleItemClick(item){
+  if(item.legacyUnknown){
+    showToast(`${item.name} har ingen oplyst LEGACY-pointpris i den fremsendte liste.`);
+    return;
+  }
+
+  if(item.included){
+    showToast(`${item.name} er allerede inkluderet og koster 0 point`);
+    return;
+  }
+
+  if(selected[item.id]){
+    delete selected[item.id];
+    saveAndRefresh();
+    return;
+  }
+
+  const overlap=overlapReason(item);
+  if(overlap){
+    showToast(overlap);
+    return;
+  }
+
+  if(item.options){ openModal(item); return; }
+
+  selected[item.id]={points:item.points,name:item.name};
+
+  if(activeMode==='play' && item.bundle==='nick'){
+    ['nickelodeon','nicktoons','nickjr'].forEach(id=>delete selected[id]);
+    showToast('Nick+ inkluderer Nickelodeon, Nicktoons og Nick Jr.');
+  }
+
+  saveAndRefresh();
+}
+
+function openModal(item){
+  modalItem=item;
+  const current=selected[item.id];
+  tempOption=current?.optionIndex ?? 0;
+  tempAddon=!!current?.addon;
+  document.getElementById('modalLogo').src=item.img;
+  document.getElementById('modalTitle').textContent=item.name;
+  renderModalOptions();
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function renderModalOptions(){
+  const item=modalItem;
+  document.getElementById('modalOptions').innerHTML=`<div class="subtle">Vælg den variant du vil regne med:</div>`+item.options.map((o,idx)=>`
+    <label class="option">
+      <input type="radio" name="variant" value="${idx}" ${idx===tempOption?'checked':''}>
+      <div class="option-main"><div class="option-name">${o[0]}</div></div>
+      <div class="option-point">${o[1]} point</div>
+    </label>`).join('');
+  document.querySelectorAll('input[name="variant"]').forEach(r=>r.onchange=()=>tempOption=+r.value);
+  document.getElementById('modalAddon').innerHTML=item.addon?`
+    <label class="option addon">
+      <input type="checkbox" id="addonCheck" ${tempAddon?'checked':''}>
+      <div class="option-main"><div class="option-name">Tilføj ${item.addon[0]}</div><div class="option-sub">Kan vælges til alle HBO Max-varianter</div></div>
+      <div class="option-point">+${item.addon[1]} point</div>
+    </label>`:'';
+  const add=document.getElementById('addonCheck'); if(add) add.onchange=()=>tempAddon=add.checked;
+  document.getElementById('modalRemove').style.visibility=selected[item.id]?'visible':'hidden';
+}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open');modalItem=null;}
+document.getElementById('modalClose').onclick=closeModal;
+document.getElementById('modalBackdrop').onclick=e=>{if(e.target.id==='modalBackdrop')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('modalSave').onclick=()=>{
+  const o=modalItem.options[tempOption];
+  selected[modalItem.id]={points:o[1],optionIndex:tempOption,option:o[0],addon:tempAddon,name:modalItem.name};
+  closeModal(); saveAndRefresh();
+};
+document.getElementById('modalRemove').onclick=()=>{if(modalItem)delete selected[modalItem.id];closeModal();saveAndRefresh();};
+
+function tv2Discount(){
+  if(activeMode==='legacy') return 0;
+
+  const playSel=selected.tv2play;
+  if(!playSel) return 0;
+  const label=playSel.option||'';
+  const sportVariant=label.includes('Sport');
+  const eligible = items.filter(i=>i.tv2 && (sportVariant || !['tv2sport','tv2sportx'].includes(i.id)));
+  return eligible.reduce((sum,i)=>sum+(selected[i.id]?i.points:0),0);
+}
+function rawPoints(){
+  return Object.entries(selected).reduce((sum,[id,sel])=>{
+    const i=itemById(id); return sum+(i?effectiveItemPoints(i,sel):0);
+  },0);
+}
+function totalPoints(){
+  return Math.max(0,rawPoints()-tv2Discount());
+}
+function priceForPoints(p){
+  const c=window.YS_CATALOG.prices.play.subscription;
+  return c.minimum_monthly_dkk + Math.max(0,p-c.minimum_points)*c.extra_point_monthly_dkk;
+}
+function planLabel(p){
+  if(p<=10) return 'YouSee Play 10';
+  if(p<=20) return p===20?'YouSee Play 20':`YouSee Play 10 + ${p-10} ekstra point`;
+  if(p<=30) return p===30?'YouSee Play 30':`YouSee Play 20 + ${p-20} ekstra point`;
+  if(p<=40) return p===40?'YouSee Play 40':`YouSee Play 30 + ${p-30} ekstra point`;
+  return `YouSee Play 40 + ${p-40} ekstra point`;
+}
+function sortedSelections(){
+  return Object.keys(selected).map(itemById).filter(Boolean).sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
+}
+
+function sortedOverviewSelections(){
+  return Object.keys(selected)
+    .map(itemById)
+    .filter(Boolean)
+    .sort((a,b)=>a.name.localeCompare(b.name,'da',{numeric:true,sensitivity:'base'}));
+}
+
+function sortedIncludedChannelsForOverview(){
+  return items
+    .filter(i=>i.included && !i.legacyOnly)
+    .sort((a,b)=>a.name.localeCompare(b.name,'da',{numeric:true,sensitivity:'base'}));
+}
+
+function renderSummary(){
+  const p=totalPoints(), basePrice=priceForPoints(p), extrasPrice=equipmentMonthly(), price=basePrice+extrasPrice, list=sortedSelections(), disc=tv2Discount();
+  const legacy=activeMode==='legacy';
+
+  document.getElementById('pointNumber').textContent=p;
+  document.getElementById('price').textContent=price.toLocaleString('da-DK')+' kr.';
+  document.getElementById('summaryCount').textContent=`${list.length} valgt`;
+
+  document.getElementById('streamerCount').textContent=extraEquipment.streamer;
+  document.getElementById('audioCount').textContent=extraEquipment.audio;
+  document.getElementById('equipmentTotal').textContent=`+${extrasPrice.toLocaleString('da-DK')} kr./md.`;
+
+  if(legacy){
+    document.getElementById('planBox').innerHTML=`<strong>Samlet LEGACY-forbrug: ${p} point</strong><span class="subtle">Denne fane beregner kun point. Månedspris er ikke oplyst.</span>`;
+    document.getElementById('mPoints').textContent=p+' point';
+    document.getElementById('mPrice').textContent='Bland Selv – LEGACY';
+  }else{
+    document.getElementById('planBox').innerHTML=`<strong>${planLabel(p)}</strong><span class="subtle">${p<10?`Du har ${10-p} point i overskud i minimumspakken.`:'Den billigste kombination ud fra standardpakker + ekstra point.'}${extrasPrice?` Grundpris ${basePrice.toLocaleString('da-DK')} kr./md. + ekstra udstyr ${extrasPrice.toLocaleString('da-DK')} kr./md.`:''}</span>`;
+    document.getElementById('mPoints').textContent=p+' point';
+    document.getElementById('mPrice').textContent=price.toLocaleString('da-DK')+' kr./md.';
+  }
+
+  const dr=document.getElementById('discountRow');
+  if(disc){dr.style.display='flex';dr.innerHTML=`<span>TV 2 Play-modregning</span><span>−${disc} point</span>`} else dr.style.display='none';
+
+  const overlapBox=document.getElementById('overlapWarning');
+  const overlaps=currentOverlapWarnings();
+  if(overlaps.length){
+    overlapBox.classList.add('show');
+    overlapBox.innerHTML=`<strong>Overlap fundet</strong><br>${overlaps.join('<br>')}`;
+  }else{
+    overlapBox.classList.remove('show');
+    overlapBox.innerHTML='';
+  }
+
+  const target=document.getElementById('selectionList');
+  if(!list.length){target.innerHTML='<div class="empty">Du har ikke valgt noget endnu. Klik på en kanal eller streamingtjeneste.</div>';return;}
+  target.innerHTML=list.map(i=>{
+    const s=selected[i.id];
+    const pts=effectiveItemPoints(i,s);
+    let detail=s.option||i.cat;
+    if(s.addon && i.addon) detail += ` + ${i.addon[0]}`;
+    return `<div class="sel"><img src="${i.img}" alt=""><div class="sel-text"><div class="sel-name">${i.name}</div><div class="sel-detail">${detail}</div></div><div class="sel-point">${pts}p</div><button class="remove" data-remove="${i.id}" aria-label="Fjern ${i.name}">×</button></div>`;
+  }).join('');
+  target.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{delete selected[b.dataset.remove];saveAndRefresh()});
+}
+
+function saveAndRefresh(){
+  localStorage.setItem(selectedStorageKey(),JSON.stringify(selected));
+  renderContent();renderSummary();
+}
+document.getElementById('searchInput').addEventListener('input',renderContent);
+
+
+async function copyTextRobust(text){
+  // Modern clipboard API when available
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  }catch(e){}
+
+  // Fallback that also works much better when HTML is opened locally from file://
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed';
+    ta.style.left='-9999px';
+    ta.style.top='0';
+    ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0,ta.value.length);
+    const ok=document.execCommand('copy');
+    document.body.removeChild(ta);
+    if(ok) return true;
+  }catch(e){}
+
+  return false;
+}
+
+function buildOverviewText(){
+  const p=totalPoints(), price=priceForPoints(p), disc=tv2Discount();
+  const legacy=activeMode==='legacy';
+  let lines=[legacy?'Bland Selv – LEGACY pointberegning':'Min YouSee Play-beregning',''];
+
+  sortedOverviewSelections().forEach(i=>{
+    const s=selected[i.id],pts=effectiveItemPoints(i,s);
+    lines.push(`• ${i.name}${s.option?' – '+s.option:''}${s.addon&&i.addon?' + '+i.addon[0]:''}: ${pts} point`);
+  });
+
+  if(!legacy){
+    const included=sortedIncludedChannelsForOverview();
+    if(included.length){
+      lines.push('', '+ Gratis inkluderede kanaler, som også følger med:');
+      included.forEach(i=>lines.push(`• ${i.name}`));
+    }
+  }
+
+  if(disc)lines.push(`TV 2 Play-modregning: -${disc} point`);
+
+  lines.push('',`I alt: ${p} point`);
+
+  if(!legacy){
+    const extrasPrice=equipmentMonthly();
+
+    if(extraEquipment.audio || extraEquipment.streamer){
+      lines.push('', 'Ekstra udstyr:');
+      if(extraEquipment.audio) lines.push(`• Audio x${extraEquipment.audio}: +${(extraEquipment.audio*window.YS_CATALOG.prices.play.equipment_monthly_dkk.audio).toLocaleString('da-DK')} kr./md.`);
+      if(extraEquipment.streamer) lines.push(`• Streamer / TV-boks x${extraEquipment.streamer}: +${(extraEquipment.streamer*window.YS_CATALOG.prices.play.equipment_monthly_dkk.streamer_or_tv_box).toLocaleString('da-DK')} kr./md.`);
+    }
+
+    lines.push(`YouSee Play: ${price.toLocaleString('da-DK')} kr./md.`);
+    if(extrasPrice) lines.push(`Ekstra udstyr: +${extrasPrice.toLocaleString('da-DK')} kr./md.`);
+    lines.push(`Estimeret pris i alt: ${(price+extrasPrice).toLocaleString('da-DK')} kr./md.`);
+    lines.push(`Forslag: ${planLabel(p)}`);
+  }
+
+  return lines.join('\n');
+}
+
+document.getElementById('streamerMinus').onclick=()=>changeEquipment('streamer',-1);
+document.getElementById('streamerPlus').onclick=()=>changeEquipment('streamer',1);
+document.getElementById('audioMinus').onclick=()=>changeEquipment('audio',-1);
+document.getElementById('audioPlus').onclick=()=>changeEquipment('audio',1);
+
+document.getElementById('copyBtn').onclick=async()=>{
+  const text=buildOverviewText();
+  const ok=await copyTextRobust(text);
+  if(ok){
+    showToast('Oversigten er kopieret');
+  }else{
+    window.prompt('Kopiér oversigten manuelt:', text);
+  }
+};
+
+document.getElementById('mobileShow').onclick=()=>document.getElementById('summaryAnchor').scrollIntoView({behavior:'smooth'});
+
+
+const feedbackBackdrop=document.getElementById('feedbackModalBackdrop');
+const feedbackForm=document.getElementById('feedbackForm');
+const feedbackSuccess=document.getElementById('feedbackSuccess');
+const feedbackSubmit=document.getElementById('feedbackSubmit');
+
+function mainFeedbackDiagnostics(){
+  try{
+    return [
+      'side=Hovedberegner',
+      'version=V48 KOPI INKLUDEREDE',
+      `mode=${activeMode}`,
+      `valg=${Object.keys(selected||{}).length}`,
+      `point=${totalPoints()}`
+    ].join(' | ');
+  }catch(e){return 'side=Hovedberegner | version=V48 KOPI INKLUDEREDE';}
+}
+document.getElementById('feedbackBtn').onclick=()=>{
+  const d=document.getElementById('feedbackDiagnostic');if(d)d.value=mainFeedbackDiagnostics();
+  feedbackSuccess.classList.remove('show');
+  feedbackForm.style.display='grid';
+  feedbackBackdrop.classList.add('open');
+};
+
+document.getElementById('feedbackModalClose').onclick=()=>{
+  feedbackBackdrop.classList.remove('open');
+};
+
+feedbackBackdrop.onclick=e=>{
+  if(e.target===feedbackBackdrop) feedbackBackdrop.classList.remove('open');
+};
+
+let feedbackSubmitting=false;
+
+feedbackForm.addEventListener('submit',()=>{
+  const d=document.getElementById('feedbackDiagnostic');if(d)d.value=mainFeedbackDiagnostics();
+  feedbackSubmitting=true;
+  feedbackSubmit.disabled=true;
+  feedbackSubmit.textContent='Sender...';
+});
+
+document.getElementById('feedbackTarget').addEventListener('load',()=>{
+  if(!feedbackSubmitting) return;
+
+  feedbackSubmitting=false;
+  feedbackSubmit.disabled=false;
+  feedbackSubmit.textContent='Send feedback';
+  feedbackForm.reset();
+  feedbackForm.style.display='none';
+  feedbackSuccess.classList.add('show');
+  showToast('Tak! Din feedback er sendt');
+});
+
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2100);
+}
+
+renderModeUI();renderFilters();renderContent();renderSummary();
+</script>
+<script>
+const sportCase=safeStoredJSON('ysSportCase',null);
+if(sportCase?.text){const note=document.createElement('div');note.style.cssText='font-size:14px;padding:12px 0;color:#555';note.textContent='Sportsbehov: '+sportCase.text;document.querySelector('.mode-switch-wrap').appendChild(note)}
+function newCustomer(){if(!confirm('Start en ny kunde? Valg i både Play, LEGACY, ekstra udstyr og Sport hjælp ryddes.'))return;['ysCalcSelected','ysLegacySelected','ysSportCase','ysCalcExtras'].forEach(k=>localStorage.removeItem(k));location.reload()}
+window.addEventListener('storage',e=>{if(['ysCalcSelected','ysLegacySelected','ysCalcExtras'].includes(e.key))location.reload()});
+</script><script src="streaming-prices.js?v=20261021s"></script>
+<script src="smooth.js?v=31"></script>
+<script src="polish.js?v=34"></script>
+<script src="data/status.js?v=20261021t"></script>
+</body>
+</html>

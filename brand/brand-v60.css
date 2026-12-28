@@ -1,0 +1,102 @@
+/* V60 design update, 21 October 2026. Artwork extracted from supplied PowerPoint. */
+:root{--purple:#00dc00;--purple-dark:#008000;--purple2:#00dc00;--purple3:#e5f5df;--purple4:#d6efcf;--purple-light:#e5f5df;--ink:#141414;--muted:#585852;--line:#d3d3ca;--bg:#e1e1d8;--card:#fafaf7;--ok:#176b16;--ui-text:#141414;--ui-muted:#585852;--ui-line:#d3d3ca;--ui-surface:#f5f5ef;--ui-green:#00dc00}
+body{background:#e1e1d8!important;color:#141414!important}
+.topbar{background:#e1e1d8!important;border-bottom-color:#cdcdc4!important}
+.topbar .brand::before{display:none!important}
+.topbar .brand{gap:14px!important}
+.topbar .brand-logo{display:block;width:145px;height:auto;flex-shrink:0;max-width:100%}
+.topbar .brand-badge{background:#d8d8cf!important;color:#323232!important;border-color:#c7c7bd!important}
+.hero,.clean-intro,.stream-hero{background:#e1e1d8 url('brand-background.png') center/cover no-repeat!important;border-color:#d3d3ca!important}
+.hero h1,.clean-intro h1,.stream-hero h1{color:#141414!important}
+.hero p,.clean-intro p,.stream-hero p,.creator{color:#585852!important}
+.card,.hero-card,.summary,.customer-summary,.clean-search-card,.step,.stream-summary{background:#fafaf7!important;border-color:#d3d3ca!important}
+.card.selected,.service.selected,.mobile-choice:has(input:checked),.stream-toggle:has(input:checked){border-color:#008000!important;background:#f0f8eb!important}
+.tool-tabs{background:#d8d8cf!important;border-color:#c7c7bd!important}
+.tool-tabs>button{color:#323232!important}
+.tool-tabs>button.active,.tool-tabs>button[aria-selected="true"],.filter.active{background:#141414!important;color:#fff!important;border-color:#141414!important}
+.tool-tabs .stream-new,.new-badge{background:#00dc00!important;color:#141414!important;border-color:#00dc00!important}
+.action.primary,.modal-save,.mobile-summary button,.check{background:#00dc00!important;color:#141414!important}
+.price,.card.selected .points{color:#176b16!important}
+.summary-top{background:#141414!important;color:#fff!important}
+.summary-top .price,.summary-top .total{color:#fff!important}
+.eyebrow,.clean-kicker{color:#323232!important}
+.filters{background:#e1e1d8!important}
+input,select,textarea{accent-color:#008000}
+:focus-visible{outline-color:#176b16!important}
+@media(max-width:670px){.topbar .brand-logo{width:120px}.topbar .brand{gap:10px!important}}
+.fixed-card,.card.included-card{background:#fafaf7!important;border-color:#d3d3ca!important}
+.fixed-card-top,.answer-top,.customer-summary-top,.mobile-summary,.back-to-top{background:#141414!important}
+.fixed-card-top,.answer-top,.mobile-summary{border-color:#00dc00!important}
+.package-pick,.overview-button,#doneVariants,.clean-analyze,.main-cta{background:#00dc00!important;color:#141414!important}
+.package-pick[aria-pressed=true]{background:#141414!important;color:#fff!important}
+.card.selected{box-shadow:inset 0 0 0 1px #008000!important}
+.eyebrow,.clean-kicker{background:#d8d8cf!important}
+.summary-top>span,.summary-top .summary-label,.summary-top .subtle{color:#e1e1d8!important}
+
+/* Compact categories: all options remain visible without horizontal swiping. */
+.filters{
+  flex-wrap:wrap!important;
+  gap:5px!important;
+  padding:8px 6px!important;
+  box-sizing:border-box;
+  overflow:visible!important;
+  scrollbar-width:none!important;
+  border-radius:16px!important;
+}
+.filters::-webkit-scrollbar{display:none!important}
+.filters .filter{
+  font-size:13px!important;
+  padding:8px 9px!important;
+  line-height:1.25;
+  border-radius:12px!important;
+  max-width:100%;
+  white-space:normal;
+}
+/* Soft edges on the brand surfaces, keeping sticky menus and dialogs intact. */
+.hero,.clean-intro,.stream-hero{border-radius:0 0 24px 24px!important}
+.tool-tabs{border-radius:18px!important}
+.tool-tabs>button{border-radius:13px!important}
+.summary-top,.customer-summary-top,.fixed-card-top{border-radius:18px 18px 0 0!important}
+.answer-top{border-radius:19px 19px 0 0!important}
+@media(max-width:670px){
+  .filters{gap:5px!important;padding:7px 5px!important}
+  .filters .filter{font-size:12px!important;padding:8px!important}
+  .hero,.clean-intro,.stream-hero{border-radius:0 0 18px 18px!important}
+}
+/* Final visual rhythm: compact introduction, consistent controls and selections. */
+.hero-inner,.clean-intro-inner{padding-top:20px!important;padding-bottom:20px!important;gap:24px!important}
+.hero h1,.clean-intro h1{font-size:clamp(28px,3vw,40px)!important;margin:9px 0!important;line-height:1.12!important}
+.hero p,.clean-intro p{font-size:15px!important;line-height:1.5!important;margin-bottom:0!important}
+.stream-hero{padding:24px 0!important}
+.stream-hero h1{font-size:clamp(28px,3vw,40px);margin:10px 0}
+.hero-card{padding:15px 18px!important}
+.hero-card .hero-rule{margin:9px 0!important}
+.card,.fixed-card,.service,.step,.summary,.stream-summary,.customer-summary,.clean-search-card{border-radius:18px!important}
+.card.selected,.service.selected,.mobile-choice:has(input:checked),.stream-toggle:has(input:checked){border-color:#187025!important;box-shadow:inset 0 0 0 1px #187025!important;background:#eff8eb!important}
+.check,.selected .service-check{background:#187025!important;color:white!important}
+.action,.modal-actions button,.package-pick,.overview-button,#doneVariants,.clean-analyze,.main-cta{border-radius:12px!important;min-height:42px;font-weight:650!important}
+.mode-info{font-size:13px!important;line-height:1.5!important;padding:10px 12px!important}
+.summary-count{border-radius:8px!important}
+.summary .price,.total,.fixed-price,.direct-variant strong{font-variant-numeric:tabular-nums}
+button:disabled{cursor:not-allowed}
+@media(max-width:670px){.hero-inner,.clean-intro-inner{padding:16px 15px!important}.hero h1,.clean-intro h1{font-size:29px!important}.stream-hero{padding:20px 0!important}}
+/* Balanced category row and a lighter, softly reflective brand palette. */
+.filters .filter{flex:1 0 auto!important;text-align:center!important}
+body{background:#f6f6f2!important}
+.topbar{background:linear-gradient(115deg,#ffffff 0%,#f4f4ed 70%,#fafaf7 100%)!important;border-bottom-color:#e1e1d8!important;box-shadow:0 1px 0 #fff inset}
+.hero,.clean-intro,.stream-hero{
+  background-image:linear-gradient(115deg,rgba(255,255,255,.64),rgba(255,255,255,.38) 55%,rgba(255,255,255,.62)),url('brand-background.png')!important;
+  background-color:#f2f2eb!important;
+  background-position:center!important;
+  background-size:cover!important;
+  border-color:#e3e3da!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 20px rgba(40,40,25,.025);
+}
+.filters,.tool-tabs{background:linear-gradient(180deg,#f7f7f2,#eaeae2)!important;border:1px solid #deded4!important;box-shadow:inset 0 1px 0 #fff!important}
+.topbar .brand-badge,.eyebrow,.clean-kicker{background:#eeeee6!important;border-color:#ddddd2!important}
+.card,.card.included-card,.fixed-card,.hero-card,.summary,.step,.stream-summary,.customer-summary,.clean-search-card{background:linear-gradient(150deg,#fff 0%,#fdfdf9 65%,#f7f7f1 100%)!important;border-color:#ddddd3!important;box-shadow:inset 0 1px 0 #fff,0 5px 18px rgba(40,40,25,.035)!important}
+.card.selected,.service.selected,.mobile-choice:has(input:checked),.stream-toggle:has(input:checked){background:linear-gradient(140deg,#f9fff5,#eaf7e4)!important;border-color:#187025!important;box-shadow:inset 0 0 0 1px #187025!important}
+.summary-top,.fixed-card-top,.answer-top,.customer-summary-top{background:linear-gradient(135deg,#292b27,#141414)!important}
+.direct-price-modal-head{background:linear-gradient(120deg,#fafaf5,#eeeee5)!important}
+.direct-service-top{background:linear-gradient(120deg,#f7f7f1,#eeeee5)!important}
+@media(max-width:670px){.filters .filter{flex:1 0 auto!important}}

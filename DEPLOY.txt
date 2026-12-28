@@ -1,0 +1,186 @@
+V48 – Kopiér oversigt med gratis inkluderede kanaler
+
+- "Kopiér oversigt" viser fortsat først alle valgte kanaler/tjenester alfabetisk.
+- Derefter tilføjes en særskilt sektion:
+  "+ Gratis inkluderede kanaler, som også følger med:"
+- Alle kanaler markeret som inkluderet i YouSee Play-data nævnes automatisk.
+- De inkluderede kanaler påvirker ikke point eller pris.
+- Sektionen vises kun i YouSee Play, ikke i LEGACY.
+- Ekstra udstyr, Google Analytics og øvrige funktioner er uændret.
+
+V47 – Ekstra udstyr
+
+Tilføjet i resuméet på YouSee Play:
+- Streamer / TV-boks: +30 kr./md. pr. stk.
+- Audio: +50 kr./md. pr. stk.
+- Antal vælges med +/- direkte i resuméet (0-20 stk.).
+- Estimeret månedspris opdateres automatisk med udstyret.
+- Mobilprisen opdateres også automatisk.
+- "Kopiér oversigt" medtager antal, udstyrspris og samlet pris.
+- Ekstra udstyr gemmes lokalt og ryddes med "Ny kunde".
+- Udstyrssektionen skjules i LEGACY, da LEGACY ikke beregner månedspris.
+
+Kanal-, point-, streaming- og sportsdata er uændret.
+
+V46 – Kopiér oversigt sorteret samlet
+
+- "Kopiér oversigt" sorterer nu alle valgte kanaler og streamingtjenester samlet alfabetisk efter navn.
+- Rækkefølgen afhænger ikke længere af den rækkefølge, tingene blev valgt i.
+- Eksempel: DR1, TV 2, DR2, TV 2 Charlie -> DR1, DR2, TV 2, TV 2 Charlie.
+- Den visuelle oversigt på siden er ellers uændret.
+- Google Analytics og øvrige funktioner er uændret.
+
+V45 – Statistik-knap fjernet
+
+- Den faste "Statistik"-knap nederst til venstre er fjernet.
+- Google Analytics er stadig aktiv efter samtykke.
+- Samtykkebanneret vises fortsat første gang, indtil brugeren vælger.
+- Ingen beregnings-, sports-, kanal- eller Analytics-data er ændret.
+
+V44 GA ACTIVE – Google Analytics aktiveret
+
+- GA4 Measurement ID sat til G-28G6Y7QXKR.
+- Analytics er aktiv på alle tre områder efter brugerens samtykke.
+- Pageviews og privacy-safe værktøjsevents trackes.
+- Beregningsdata og eksisterende funktioner er uændret.
+
+V43 GA – Google Analytics 4 klar
+
+- Google Analytics er integreret på YouSee Play/LEGACY, Sport-hjælp og Faste pakker.
+- Kræver kun at G-XXXXXXXXXX i analytics-config.js erstattes med dit rigtige GA4 Measurement ID.
+- Analytics indlæses først efter brugerens samtykke.
+- Der trackes almindelige pageviews og privacy-safe værktøjsevents.
+- Fritekst, søgninger, navn og mail sendes ikke som custom Analytics-events.
+- Lille "Statistik"-knap gør det muligt at ændre samtykke senere.
+- V42 FINISH-funktioner og beregningsdata er ellers uændret.
+
+V42 FINISH – kvalitetspudsning
+
+Rettet uden at ændre point-, kanal- eller sportsrettighedsdata:
+- "Se pris direkte hos udbyder" vises nu kun i YouSee Play, aldrig i LEGACY.
+- Direktepris-knappen fylder hele nederste række i resuméet.
+- Hovedberegneren tåler ødelagt/gammelt localStorage uden at crashe.
+- Feedback-side og versionsdata er ensrettet til V42 FINISH.
+- Faste pakker rapporterer nu korrekt "Faste pakker" i feedback.
+- Død gammel Tilbudsmail-modal er fjernet fra Faste pakker.
+- Sport-hjælps avancerede indstillinger er lukket som standard for mindre støj.
+- Reduced-motion scrolling i Faste pakker bruger standard "auto".
+- Cache-version er bumpet på de filer, der er ændret.
+
+Kerneindholdet i Play, LEGACY, Sport-rettigheder og kanal/pakkedata er bevaret.
+
+V41 – Tilbudsmail fjernet
+
+- Knappen "Lav tilbudsmail" er fjernet.
+- Hele tilbudsmail-modalen er fjernet.
+- buildOfferMailText() og alle tilbudsmail-handlers er fjernet.
+- "Kopiér oversigt" virker fortsat; manuel fallback bruger nu browserens simple kopi-prompt.
+- Resten af V40 er uændret.
+
+V40 – Minipakken tilføjet til Faste pakker
+
+- Minipakken er nu fjerde fast tv-pakke sammen med Grund-, Mellem- og Fuldpakken.
+- Pris vist: 249 kr./md. og mindstepris 6 mdr. 1.494 kr. (fra den viste YouSee-pakkeside).
+- 15 tv-kanaler er markeret i Minipakken.
+- DRTV vises som inkluderet streaming.
+- Minipakken kan vælges som filter i kanaloversigten.
+- DRs særskilte synstolkningskanaler er ikke markeret som inkluderet i Minipakken.
+- Eksisterende YouSee Play, LEGACY, Sport-hjælp og streamingprissammenligning er ikke ændret.
+
+V39 – direkte streamingpris åbnes via knap
+
+NYT:
+- Den permanente "Pris hos udbyderen"-boks er fjernet fra højre side.
+- I stedet findes knappen "Se pris direkte hos udbyder" i YouSee Play-resuméet.
+- Knappen åbner den eksisterende sammenligningsboks/modal med alle direktepriser.
+- Når streamingtjenester er valgt, viser knappen antal matchede tjenester i parentes.
+- Selve prisdata og sammenligningslogik er uændret fra V38.
+
+V38 – Priser hos udbyderne
+
+NYT:
+- Ekstra boks på YouSee Play-fanen: "Pris hos udbyderen".
+- Matcher automatisk den valgte variant med almindelig direkte månedspris.
+- Sammenligner samlet direktepris for valgte streamingtjenester med hele YouSee Play-pakken.
+- Modal med alle direktepriser for Netflix, TV 2 Play, Viaplay, Disney+, HBO Max, Prime Video, SkyShowtime og Nordisk Film+.
+- SkyShowtime i YouSee Play matches med Standard.
+- HBO Max Sport tillægges +40 kr. ved direkte sammenligning.
+- Nick+, BBC Nordic+ og National Geographic Now er bevidst udeladt.
+- Priser markeret som kontrolleret 10. september 2026.
+- Sport hjælp, faste pakker, Play/LEGACY pointtabeller og eksisterende beregningslogik er ikke ændret.
+
+V34 – Sport hjælp
+
+Pak ZIP-filen ud og upload hele indholdet til det eksisterende site.
+Bevar mapperne. sport/refined.js og sport/refined.css skal med.
+
+/ = YouSee Play og Bland Selv – LEGACY
+/sport/ = Sport hjælp
+
+Nyt: roligt skrivefelt, redigerbare behov, dækning pr. liga, tydelig
+Fuldpakke-sammenligning og fælles kundesag på tværs af fanerne.
+Prisen på Fuldpakken indtastes for kunden; ingen standardpris er opfundet.
+Ny kunde rydder begge beregnere samt søgning og pris. Ryd søgning
+rydder kun Sport hjælp. Valg gemmes lokalt i samme browser.
+
+Rettighedsdata, kilder og pointtabeller fra V26 er bevaret.
+Tekstgenkendelsen bruger lokale regler og aliaser, ikke en ekstern AI.
+Ukendte formuleringer kan kræve et andet ord eller manuelt sportsvalg.
+Ved streaming uden angivne tjenester skal de vælges i beregneren.
+
+Kontrolleret: JavaScript-syntaks, blandet sportsbehov, alle/enkelte,
+negation, pris mangler, Fuldpakke-vinder, streaming, overførsel til
+Play/LEGACY, nulstilling og uændrede rettighedsdata.
+Der er ikke udført visuel browsertest.
+
+V28: Genkender også “cykel sport”. Redigering af teksten rydder tidligere
+manuelle sportsflueben, så skjulte valg ikke følger med i en ny søgning.
+Opdateret versionshenvisning på Sport hjælp-filerne for at undgå gammel cache.
+
+V29: 500 ekstra nøgleord og formuleringer i sport/keywords.js.
+Filen skal uploades sammen med de øvrige filer. Rettighedsdata er uændrede.
+Dansk fodbold matcher den eksisterende brede kategori Dansk fodbold.
+Ord delt forkert kan matches via deres samlede stavning.
+
+V30: Sport hjælp har fælles visuelt layout med beregnerne: faner over
+arbejdsområdet, lyse kort, grønne knapper og højre kolonne til kundens
+pakke og indstillinger. Mobilvisningen samler kolonnerne lodret.
+Play/LEGACY-filen, sportslogik og keywords er byte-for-byte uændrede
+fra V29. Kontrol-IDer og logiktest bestået. Ingen visuel browsertest.
+
+V31: Smooth rulning til sportsresultat efter Find bedste løsning,
+fremhævet Fuldpakke-prisfelt og Tilbage til toppen efter ca. 500 px
+eller 70% af skærmhøjden. Respekterer reduceret bevægelse.
+Upload også smooth.js og smooth.css fra ZIP-filens rod.
+
+V32: Fælles mærke, faner og feedbackknap via navigation.css.
+Kun Ny kunde vises i beregnerne; den rydder alle tre faner.
+Sport hjælp beholder Ryd søgning til redigering af samme kundesag.
+Upload også navigation.css fra ZIP-filens rod.
+
+V33: Samme sorte faneikon på alle tre faner. Gammelt grønt
+shortcut-ikon fjernet. Upload også favicon-v33.svg.
+
+V34 – Samlet designpolering
+- Fælles typografi, afstande, kort og knapper.
+- Mindre introduktion giver mere plads til selve værktøjet.
+- Play fremhæver månedspris, LEGACY fremhæver point.
+- Diskret animation ved opdatering af tal, kanalvalg og åbne detaljer.
+- Mobil- og tablet-layout samt automatisk afstand under sidehoved.
+- Eksisterende beregninger, rettighedsdata og nøgleord er bevaret.
+
+Upload HELE indholdet inklusive polish.css og polish.js.
+ZIP-filen indeholder alle nødvendige sidefiler. Ingen bygning nødvendig.
+Kontrol: sprogregression, overførsel, fuldpakkelogik, kontrol-IDer,
+JavaScript-syntaks og lokale filhenvisninger bestået.
+Browserforhåndsvisning kunne ikke starte for den statiske HTML-pakke,
+så udseendet er ikke visuelt browsertestet.
+
+V36 – Faste pakker
+Ny fane med standardpriser 409 / 709 / 869 kr./md. fra oplyst
+prisliste 10.09.2026. Priser kan være anderledes ved foreningsaftale.
+Kanalfordeling fra YouSees officielle PDF gældende 07.05.2026.
+Grundpakke 27, Mellempakke 40 og Fuldpakke 61 kanalpladser inkl.
+regioner, info, event og synstolkning. Se kilderne på siden.
+Upload hele ZIP-indholdet inkl. faste-pakker/ og fixed-navigation.css.
+Eksisterende beregninger og sportsrettigheder uændrede.

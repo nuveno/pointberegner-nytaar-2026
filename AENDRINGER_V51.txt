@@ -1,0 +1,16 @@
+V51 – inkluderet streamingværdi (plus, ikke minus), 11. september 2026
+
+Alle fire faste pakker viser streamingværdien under pakkeprisen.
+Minipakken: DRTV, 0 kr./md.
+Grundpakken: DRTV, 0 kr./md.
+Mellempakken: Viaplay Film & Serier, 159 kr./md.
+Fuldpakken: Viaplay Premium 549 kr. + SkyShowtime Standard 109 kr. = 658 kr./md.
+
+Se regnestykket kan foldes ud på hvert kort.
+Mellempakken: 709 + 159 = 868 kr./md.
+Fuldpakken: 869 + 658 = 1.527 kr./md.
+Det er regneeksempler, ikke nye abonnementspriser.
+Tv-kanalerne er ikke tildelt en selvstændig udsalgspris.
+Kildelinks og forklaring står under pakkekortene.
+
+Eksisterende funktioner og V49-rettelser er bevaret.

@@ -1,0 +1,24 @@
+V49 – gennemgang 11. september 2026
+
+Rettet:
+- Direkte streamingpriser sammenlignes med hele Play-prisen inklusive valgt ekstraudstyr.
+- Sportsberegnerens Play-pris inkluderer det samme ekstraudstyr som pointberegneren.
+- Ny kunde fra Sport hjælp nulstiller nu også ekstraudstyr.
+- Sletning af Fuldpakke-prisen genberegner resultatet, så den gamle anbefaling ikke bliver stående.
+- Ændring af udstyr i en anden fane ugyldiggør sportsresultatet.
+- Streamingprisvinduet oplyser nu også, hvis valgte tjenester mangler en direktepris.
+- Tydeligere tastaturfokus og ens rettighedstjek-dato på alle sider.
+
+Rettighedstjek er dateret 11. september 2026 efter ejerens oplysning.
+Rettigheder, kanalkatalog og udbyderpriser er ikke genundersøgt.
+Historiske kildedatoer for priser og kanaloversigter er bevaret.
+
+Verifikation:
+- JavaScript-syntaks, lokale assetreferencer og unikke HTML-id'er kontrolleret.
+- Beregningslogik kørt med simuleret browsermiljø: point, ekstraudstyr,
+  kopioversigt, inkluderede kanaler, pakkeskift, antalgrænser og sportsbehov.
+- Nulstilling og slettet sammenligningspris kontrolleret.
+- Visuel browsertest var ikke mulig i dette miljø.
+
+Udpak ZIP-filen og erstat de tilsvarende filer på dit webhotel.
+Bevar mapperne sport og faste-pakker.

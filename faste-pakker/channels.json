@@ -1,0 +1,559 @@
+{
+  "source": "https://yousee.dk/hjaelp/artikler/oversigt-over-kanaler-der-skifter-plads",
+  "effective": "2026-05-07",
+  "checked": "2026-09-10",
+  "channels": [
+    {
+      "number": 1,
+      "name": "DR1",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/RQMaNry2dw3Ump9yf9Gwi/57452a4222d14b025beb6c59f9791164/DR_1.png",
+      "mini": true
+    },
+    {
+      "number": 2,
+      "name": "TV 2",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/24SL4A5tKap6VGmL65zuWp/a6e2360a0c276229dc735cb28920d247/TV2.png",
+      "mini": true
+    },
+    {
+      "number": 3,
+      "name": "TV 3",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/1nSKIixEJ1p9QK8Ro4ks7Z/31bcd369d94adee9625a6bd5fa01b382/TV3.png",
+      "mini": false
+    },
+    {
+      "number": 4,
+      "name": "See",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/6qL3yQZX3CcOIrXx1mWNPg/707c7b771641df1a7023952fd108da0e/See.png",
+      "mini": false
+    },
+    {
+      "number": 5,
+      "name": "DR2",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/1ghx3j3zpXBh92OtnVAlCC/998b22ee16c12921c562c84ff8b02d4d/DR2.png",
+      "mini": true
+    },
+    {
+      "number": 6,
+      "name": "TV 2 Echo",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/6Nq72uMfThm0ORGGKwTuOF/6e0c2cf0e8e5ac706108583f6f330870/TV2_Echo.png",
+      "mini": false
+    },
+    {
+      "number": 7,
+      "name": "TV 2 Charlie",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/1PyBSLHJQnxTSMz9n4CEt8/4d0a366d7a243a2853480775c668bb46/TV2_Charlie.png",
+      "mini": false
+    },
+    {
+      "number": 8,
+      "name": "TV 2 News",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/4kPZg2Df2zNktxXI9PbnkF/32489d758b76dcf8119a0c4ef68001e9/TV2_News.png",
+      "mini": false
+    },
+    {
+      "number": 9,
+      "name": "TV3+",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/1nSKIixEJ1p9QK8Ro4ks7Z/31bcd369d94adee9625a6bd5fa01b382/TV3.png",
+      "mini": false
+    },
+    {
+      "number": 10,
+      "name": "TV3 Puls",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/1E7PfmX9Jxt9UH2yT5Q2BW/540a5f9c6583833e44aa69978b74e90f/TV3_Puls.png",
+      "mini": false
+    },
+    {
+      "number": 11,
+      "name": "Kanal 5",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/3uvrFdIKtoTDgCFfiv5BSn/2f8d42db06f83df7384333ac5c805f97/Kanal_5.png",
+      "mini": false
+    },
+    {
+      "number": 12,
+      "name": "TV 2 Fri",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/7bqJ5BirbloyPz84W4NanM/1128c0e11d06773e44f7fc20668d3cc2/TV2_Fri.png",
+      "mini": false
+    },
+    {
+      "number": 13,
+      "name": "Infokanalen",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "",
+      "mini": true
+    },
+    {
+      "number": 14,
+      "name": "TV3 SPORT",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/4kSGq1ihoPvcnPDYGyXCzN/3cbc2266dd50243331b9d00bf44a6f1f/TV3_Sport.png",
+      "mini": false
+    },
+    {
+      "number": 15,
+      "name": "TV3 MAX",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/5Oaj6KqENPaU42Ydc9MlR3/90abb9d0792aea86b9de588d1f767685/TV3_Max.png",
+      "mini": false
+    },
+    {
+      "number": 16,
+      "name": "TV 2 Sport",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/36EJ2MaXVZOHZnTCMt7BOz/83c5f5a824e956f7f38c61174bada984/TV2_Sport.png",
+      "mini": false
+    },
+    {
+      "number": 17,
+      "name": "Viaplay Sport News",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/30TQ09VEsorOjGtjJAOAOl/7ccb1c820fc0935c2f77a83ea5a02ee6/Viaplay_SportNews.png",
+      "mini": false
+    },
+    {
+      "number": 18,
+      "name": "V sport golf",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/3S68vG7vrLkJKZkq0Hww3H/105728b28b8ec5f1803005707f774158/V_sport_golf.png",
+      "mini": false
+    },
+    {
+      "number": 20,
+      "name": "BBC Nordic",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/2MLYX22O0lbrG6Efg55peK/533cee6716f3d7eb17c4b62983d86fdf/BBC_Nordic.png",
+      "mini": false
+    },
+    {
+      "number": 21,
+      "name": "Kanal 4",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/35guROxIyMohEzB8B1MU7J/19072ce997695aefdb48fa0988946152/Kanal_4.png",
+      "mini": false
+    },
+    {
+      "number": 22,
+      "name": "V sport ultra hd",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/27lnI1blKVqHcQt13LyP8Z/28f202c88269b599711380849f9612f3/V_sport_ultraHD.png",
+      "mini": false
+    },
+    {
+      "number": 23,
+      "name": "dk4",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/4BSTy6sBqh42DgoIqFGPyO/02b80d6dbf51e04cba151ece423c35ef/Dk4.png",
+      "mini": false
+    },
+    {
+      "number": 24,
+      "name": "MTV Danmark",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/21sSksVatWbMTWYkXWPQCB/615ed55eccf966c4f7f0c9d215eda17e/MTV.png",
+      "mini": false
+    },
+    {
+      "number": 25,
+      "name": "TV 2 Regionerne",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 26,
+      "name": "National Geographic",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/3vsfKsApngAdQKlnNkzrGI/d79cb457facf8d5be1761cbc7bfbbc4f/Nat_Geo.png",
+      "mini": false
+    },
+    {
+      "number": 27,
+      "name": "DR Ramasjang",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/7moFZKfItUHCvetJ3STn5Z/06bdb85a96065afc39c8cd3dfbbe1ac4/Ramasjang.png",
+      "mini": true
+    },
+    {
+      "number": 28,
+      "name": "Disney Channel",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/4vWKzufOQhOEtsdE0P8Zoa/ceb96c8fced4bbeaf8da8d7e3cfa7e3f/Disney_Channel.png",
+      "mini": false
+    },
+    {
+      "number": 29,
+      "name": "Nicktoons",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/5PpDLcrjFxTyQmkBNUhJbW/bc69fd3130860ed51ca62171999d8bc6/Nick_Toons.png",
+      "mini": false
+    },
+    {
+      "number": 30,
+      "name": "Cartoon Network",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/5qYm8w11fItN229efzWLDj/e93a96c42d1380c86b77007d93c6ac9b/Cartoon_Network.png",
+      "mini": false
+    },
+    {
+      "number": 31,
+      "name": "Nickelodeon",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/1GxpWlEs8oMDlDByd29zNK/8f4424dd30e0800c4b057e74ceff4c4d/Nickelodeon.png",
+      "mini": false
+    },
+    {
+      "number": 32,
+      "name": "Eurosport 1",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/7yicxRXNbD1nPSZS7ohfPm/81a6b5ca934c9f09ff26b6cf39715e66/Eurosport_1.png",
+      "mini": false
+    },
+    {
+      "number": 34,
+      "name": "Cartoonito",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/6duwjTgOM7olfKiOhbJhSF/50fd7b6ad3d39307f904b210c0df53cf/Cartoonito.png",
+      "mini": false
+    },
+    {
+      "number": 35,
+      "name": "Nick Jr.",
+      "base": false,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/2wHbCAjdUHIofdWAqLuFfM/115324b2f29943a860ffca2013d30891/Nick_Jr.png",
+      "mini": false
+    },
+    {
+      "number": 37,
+      "name": "6’eren",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/3J2Ysn68Sb2hRIlJi8aKe2/b4a6b171c9491c16171bf593d7d09d43/6eren.png",
+      "mini": false
+    },
+    {
+      "number": 38,
+      "name": "SkyShowtime 2",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 39,
+      "name": "SkyShowtime 1",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 41,
+      "name": "Viaplay Sport 1",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 42,
+      "name": "Viaplay Sport 2",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 43,
+      "name": "Viaplay Sport 3",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 44,
+      "name": "V series",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/4Uc5oLYzfqpxQleiNJZv8g/b76b2573bd11579a9295535fa1ee4f2c/V_series.png",
+      "mini": false
+    },
+    {
+      "number": 45,
+      "name": "V film premiere",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 46,
+      "name": "V film family",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 47,
+      "name": "V film action",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 48,
+      "name": "V film hits",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 50,
+      "name": "Nat Geo Wild",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 51,
+      "name": "TV 2 Sport X",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/n5ELz3SxcuVIvZXmCcRul/b168debde2ffe9204a5f3fffa4fc7883/TV2_Sport_X.png",
+      "mini": false
+    },
+    {
+      "number": 52,
+      "name": "BBC News",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/26SWctUhQHrR36vPeNOFQS/c1b8ff8315f8bc7f75da65b4a462a505/BBC_News.png",
+      "mini": false
+    },
+    {
+      "number": 53,
+      "name": "CNN",
+      "base": false,
+      "mid": false,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/7pCGNYdS3dENkE92JwHLNK/53f6307e3af6acd70d0dbf76eb3714c2/CNN.png",
+      "mini": false
+    },
+    {
+      "number": 81,
+      "name": "TV 2 Regionerne, nabo",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "",
+      "mini": false
+    },
+    {
+      "number": 87,
+      "name": "SVT1",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/7m4Jez27KnezdjMzl58agt/2891a3b11e5735c5f9e14e9c70efe0e3/SVT_1.png",
+      "mini": true
+    },
+    {
+      "number": 88,
+      "name": "SVT2",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/1wbTYLBD9PmKjbtpHrUzGa/f0a1300fde3d08c1c6e1c80a23daf4cc/SVT_2.png",
+      "mini": true
+    },
+    {
+      "number": 89,
+      "name": "TV4",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/5oKTkI6nkVUrFGA4CvZIk2/d48dcb193e551ae025afe74b8d9e7425/TV4.png",
+      "mini": true
+    },
+    {
+      "number": 90,
+      "name": "NRK1",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/6ONIwIhP8zwp6bj4AA1CXH/d5ce9f42c22f5a054588235d69d2fd0c/NRK1.png",
+      "mini": true
+    },
+    {
+      "number": 91,
+      "name": "ARD",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/cXx0XuBII3097JIaPaKxL/cf682367b9bb3cabf6c03aa6bdd3d1c6/ARD_1.png",
+      "mini": true
+    },
+    {
+      "number": 92,
+      "name": "ZDF",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/4001yhvWqvl8hS1Z9z13tj/3ae40f38bcd74dc1e210accbbff2594a/ZDF.png",
+      "mini": true
+    },
+    {
+      "number": 93,
+      "name": "NDR",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/6WlVc33iFzAYGqQX7XBbtC/bf11344256431f5038f1cd636a70cf07/NDR.png",
+      "mini": true
+    },
+    {
+      "number": 94,
+      "name": "RTL",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/5JOrAV6sz9yhVMUN6lvvdN/39566d087b732a8203987ccfcb90bac5/RTL.png",
+      "mini": true
+    },
+    {
+      "number": 95,
+      "name": "Folketinget",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/4YSYfRKFe6oNDXn5gwUrDv/3c6c6dea9b1f949f7a7474df766e4677/Folketinget.png",
+      "mini": true
+    },
+    {
+      "number": 100,
+      "name": "Eventkanalen",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "",
+      "mini": true
+    },
+    {
+      "number": 890,
+      "name": "DR1 Synstolkning",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/RQMaNry2dw3Ump9yf9Gwi/57452a4222d14b025beb6c59f9791164/DR_1.png",
+      "mini": false
+    },
+    {
+      "number": 891,
+      "name": "DR2 Synstolkning",
+      "base": true,
+      "mid": true,
+      "full": true,
+      "img": "https://images.ctfassets.net/qn2mzafc6iit/1ghx3j3zpXBh92OtnVAlCC/998b22ee16c12921c562c84ff8b02d4d/DR2.png",
+      "mini": false
+    }
+  ],
+  "miniSource": "https://yousee.dk/hjaelp/artikler/yousee-tv-minipakke",
+  "miniChecked": "2026-09-10",
+  "miniChannelCount": 15
+}

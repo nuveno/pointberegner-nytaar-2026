@@ -1,0 +1,26 @@
+V52 – Sport hjælp, 14. september 2026
+
+- Søg i alle 144 eksisterende sportsbehov og vælg direkte fra kataloget.
+- Valgte turneringer markeres og kan fjernes igen.
+- Ikke-genkendte ord fremhæves ved indtastning og i resultatet.
+- Resultat med uafklaret tekst præsenteres kun som forslag til genkendte ønsker.
+- Overførsel ved uafklaret tekst kræver accept af, at kun fundne produkter overføres.
+- Ny oversigt viser dækning pr. sportsønske i Play-forslaget med kildehenvisninger.
+- Fuld, delvis, ekstern eller uafklaret dækning vises separat.
+- Flere genkendte klubber afklares og medregnes nu; før blev kun den første behandlet.
+- Fravalgte klubber udløser ikke længere klubafklaring i en separat negativ sætning.
+
+Afgrænsning:
+Rettighedskataloget er bevaret. Der er ikke tilføjet nye eller genverificeret rettigheder.
+Rettighedsdatoen forbliver 11. september 2026. Søgningen er regelbaseret og kan
+stadig misforstå komplekse sætninger; kontroller den viste behovsliste.
+Dette er ikke en garanti for al sport eller alle enkeltkampe.
+
+Verifikation:
+144 katalogposter prøvet i Play og LEGACY med ønske om fuld dækning.
+Blandede behov, ukendt sport, flere klubber og fravalgt klub kontrolleret
+ved afvikling af JavaScript i et simuleret browsermiljø.
+JavaScript-syntaks, lokale referencer og HTML-id'er kontrolleret.
+Ingen visuel browsertest eller live-rettighedskontrol foretaget.
+
+Udpak og erstat filerne på webhotellet. Bevar mappernes struktur.
