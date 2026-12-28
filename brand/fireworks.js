@@ -16,7 +16,8 @@
   var rockets = [];
   var sparks = [];
   var running = true;
-  var sky = document.querySelector(".hero, .stream-hero, .clean-intro");
+  var mark = document.querySelector(".nye-skyline");
+  var sky = mark ? mark.closest(".hero, .stream-hero, .clean-intro, header") : document.querySelector(".hero, .stream-hero, .clean-intro");
   var palette = ["#ffe38a", "#ffd24a", "#ff5d8f", "#7eecff", "#d2b0ff", "#fff6d4", "#ff8a3d", "#b6ff7a"];
 
   function resize() {
@@ -36,12 +37,18 @@
 
   function launch() {
     if (rockets.length > 3) return;
+    var rect = sky ? sky.getBoundingClientRect() : null;
+    var top = rect ? Math.max(6, rect.top + 8) : 70;
+    var bottom = rect ? rect.bottom - 12 : Math.min(h * 0.4, 360);
+    if (bottom < top + 48) bottom = top + 90;
+    var left = rect ? Math.max(12, rect.left + 16) : w * 0.08;
+    var right = rect ? Math.min(w - 12, rect.right - 16) : w * 0.92;
     rockets.push({
-      x: w * (0.1 + Math.random() * 0.8),
-      y: h + 6,
-      vx: (Math.random() - 0.5) * 0.55,
-      vy: -(8.6 + Math.random() * 2.6),
-      target: 120 + Math.random() * Math.min(200, h * 0.28),
+      x: left + Math.random() * Math.max(40, right - left),
+      y: Math.min(h - 2, (rect ? rect.bottom : bottom) + 6),
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -(6.4 + Math.random() * 2.1),
+      target: top + Math.random() * Math.max(28, (bottom - top) * 0.42),
       color: pick(),
       trail: []
     });

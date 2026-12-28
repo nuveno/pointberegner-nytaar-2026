@@ -1,6 +1,10 @@
-/* Nytår: bånd + farver i normalt flow. Raketter ligger bag indholdet og fanger ikke klik. */
-.nye-ribbon{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:46px;width:100%;margin:0;padding:0 12px;background:#0c1430 url("newyear-stars.svg") center/240px 46px repeat-x;border-bottom:1px solid #e4c36a;pointer-events:none;user-select:none}
-.nye-ribbon span{display:inline-block;padding:10px 16px;background:#0c1430;color:#ffe7a8;font:700 14px/1.2 system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap;box-shadow:0 0 16px 10px #0c1430}
+/* Nytår: hilsen i himlen, ingen topbjælke. Raketter ligger bag indholdet. */
+.nye-ribbon{display:none!important}
+body .nye-skyline{margin:0 auto;padding:16px 16px 0;max-width:none!important;text-align:center;color:#ffe7a8!important;font:700 20px/1.2 system-ui,sans-serif!important;letter-spacing:.16em;text-shadow:0 2px 16px rgba(5,8,20,.75)!important;pointer-events:none;user-select:none}
+body main>header:has(.nye-skyline){margin:-28px -24px 8px;padding:6px 24px 18px;background-color:transparent;background-image:linear-gradient(180deg,rgba(6,10,24,.2),rgba(6,10,24,.72)),url("newyear-stars.svg");background-size:auto,280px 160px;background-repeat:no-repeat,repeat;border-radius:0 0 18px 18px}
+body main>header:has(.nye-skyline) h1{color:#fff8ea!important;text-shadow:0 2px 18px rgba(5,8,20,.85)}
+body main>header:has(.nye-skyline) .back{color:#ffe7a8!important}
+body main>header:has(.nye-skyline) p:not(.nye-skyline){color:#f3e6c8!important;text-shadow:0 1px 10px rgba(5,8,20,.75)}
 #nye-fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 html body{position:relative;z-index:0;background:#070b16!important;color:#1c1914!important}
 body>main{position:relative;z-index:1;background:#f7f4ec!important;color:#1b1914!important}
@@ -27,5 +31,7 @@ body :is(.summary-top,.fixed-card-top,.customer-summary-top,.answer-top) :is(.pr
 body .mobile-summary{background:#10182e!important;border-top-color:#e8c56a!important}
 body :is(input,select,textarea){accent-color:#c9962e}
 body :focus-visible{outline:3px solid #a97612!important;outline-offset:3px}
-@media print{.nye-ribbon,#nye-fireworks{display:none!important}}
+@media print{.nye-skyline,#nye-fireworks{display:none!important}}
+@media (max-width:670px){body .nye-skyline{font-size:15px!important;letter-spacing:.08em;padding-top:10px}}
 @media (prefers-reduced-motion:reduce){#nye-fireworks{display:none!important}}
+body .nye-skyline{color:#ffe7a8!important;text-shadow:0 2px 16px rgba(5,8,20,.75)!important}
