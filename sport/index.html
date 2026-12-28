@@ -910,6 +910,8 @@ body{background:#f7f7f5}
 <link rel="stylesheet" href="needs.css?v=52">
 <link rel="stylesheet" href="../brand/brand-v60.css?v=20261021d">
 <script src="../data/catalog.js?v=20261021s"></script>
+<script src="../data/catalog-2027.js?v=20270101"></script>
+<script src="../brand/price-switch.js?v=20270101"></script>
 <link rel="stylesheet" href="../brand/newyear-2026.css?v=20261228n">
 <script src="../brand/fireworks.js?v=20261228n" defer></script>
 </head>
@@ -1077,6 +1079,7 @@ body{background:#f7f7f5}
 <div class="toast" id="toast"></div>
 
 <script>
+if(window.YS_apply2027Dom)YS_apply2027Dom();
 const ITEMS=window.YS_CATALOG.prices.play.items, LEGACY=window.YS_CATALOG.prices.bland_selv.point_prices, RULES=window.YS_CATALOG.sports.rules, SOURCES=[["YouSee – Faste tv-pakker","https://yousee.dk/shop/tv/tv-pakker"],["YouSee – Kanaloversigt faste pakker 2026","https://yousee.dk/hjaelp/artikler/oversigt-over-kanaler-der-skifter-plads"],["YouSee – Sport i tv","https://yousee.dk/sport"],["YouSee – Fodbold","https://yousee.dk/fodbold"],["YouSee – 3F Superliga","https://yousee.dk/shop/superliga"],["YouSee – Premier League","https://yousee.dk/shop/premier-league"],["YouSee – Champions League","https://yousee.dk/shop/champions-league"],["YouSee – Badminton","https://yousee.dk/shop/badminton"],["YouSee – Amerikansk sport","https://yousee.dk/shop/amerikansk-sport"],["YouSee – Motorsport","https://yousee.dk/shop/motorsport"],["YouSee – Kanaloverblik","https://yousee.dk/shop/yousee-play/kanaloverblik"],["YouSee – Viaplay","https://yousee.dk/viaplay"],["Viaplay Group – Sportsrettigheder DK","https://commercial.viaplaygroup.com/partners/denmark/sportsrights"],["Viaplay Group – Kanaler DK","https://commercial.viaplaygroup.com/partners/denmark/channels"],["HBO Max – Sport","https://help.hbomax.com/dk-da/Answer/Detail/000002560"],["LALIGA – Disney+ Nordic 2026-2030","https://www.laliga.com/en-US/news/laliga-strengthens-nordic-broadcasting-strategy-with-disney-and-tv2"],["Warner Bros. Discovery – Cykelrettigheder","https://press.wbd.com/be/media-release/worlds-greatest-cycling-races-will-remain-warner-bros-discoverys-channels-and"],["DIF/OL – OL-rettigheder til 2032","https://www.ol.dk/nyheder/2023/01/dif-jubler-over-bred-mediedaekning-af-ol-frem-til-2032"],["SPORT LIVE – Om kanalen","https://www.sport-live.dk/om-sport-live"],["SPORT LIVE – aktuelle nyheder","https://www.sport-live.dk/"],["DBU – Kvindelandsholdet på DR","https://www.dbu.dk/nyheder/2024/februar/kvindelandsholdet-paa-dr-s-kanaler-de-naeste-fire-aar/"],["IHF – VM 2027 broadcastere","https://www.ihf.info/media-center/news/how-watch-draw-2027-ihf-mens-world-championship"],["FIFA – VM 2026 Danmark","https://inside.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/media-releases/fifa-world-cup-2026-media-rights-awarded-in-the-nordic-territories"],["EBU – Kvinde-VM 2027","https://www.ebu.ch/news/2026/04/ebu-secures-extensive-fifa-women-s-world-cup-2027TM-rights-across-18-european-territories"],["DIGITALT.TV – Sportsrettigheder (cross-check)","https://digitalt.tv/sportsrettigheder/"],["YouSee – Tennis","https://yousee.dk/shop/tennis"],["YouSee – Håndbold","https://yousee.dk/shop/haandbold"],["YouSee – HBO Max","https://yousee.dk/hbo-max"],["YouSee – Prime Video","https://yousee.dk/prime-video"],["ATP Tour – TV Schedule","https://www.atptour.com/en/tournaments/tv-schedule"],["WTA – Where to Watch","https://www.wtatennis.com/news/1366843/where-to-watch"],["LIV Golf – Viaplay Nordic agreement 2026","https://www.livgolf.com/news/viaplay-group-and-liv-golf-forge-new-multi-year-broadcast-partnership-in-the-nordics-2026"],["EBU – OL 2026-2032","https://www.ebu.ch/news/2023/01/ioc-awards-exclusive-2026-2032-olympic-games-media-rights-in-europe-to-european-broadcasting-union-and-warner-bros-discovery"],["UEFA – EURO 2028 media rights","https://editorial.uefa.com/resources/0266-118aa859cc43-b48a4f97b5ec-1000/iso_uefa_euro_2028_-_20210209.pdf"],["UEFA – Champions League teams 2026/27","https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/"],["UEFA – Europa League teams 2026/27","https://www.uefa.com/uefaeuropaleague/news/02a8-217364fd42e6-7e49801d8daf-1000--2026-27-europa-league-who-has-qualified-for-the-league-phase/"],["UEFA – Conference League teams 2026/27","https://www.uefa.com/uefaconferenceleague/news/02a8-21737138dae7-37bfb18d9aa7-1000--2026-27-conference-league-who-has-qualified-for-the-league-/"],["International Biathlon Union – Where to Watch (Danmark)","https://www.biathlonworld.com/cz/news/where-to-watch-biathlon-2025-2026/47h5xtKFHFbTaDFPJ6rZYS"],["SailGP – 2026 global broadcast line-up","https://mediahub.sailgp.com/news/26/sailgp-confirms-global-broadcast-lineup-2026-season/"],["SailGP – Danmark: live gratis på YouTube (2026)","https://mediahub.sailgp.com/news/26/dramatic-kick-off-sailgp-2026-season-rockwool-racing-work-day-2/"],["Viaplay – Sail GP Highlights 2026","https://viaplay.dk/serier/sail-gp-highlights-2026"],["FIA WEC – WBD/Eurosport rettigheder til 2030","https://www.fiawec.com/en/news/warner-bros-discovery-extends-fia-wec-broadcast-deal-until-at-least-2030/8626"],["FIA WEC – 2026 Imola broadcasterplan (Danmark: TV 2 Sport / TV 2 Play)","https://www.fiawec.com/umbrella_media/fia-wec-distribution-2026-imola-v3-69e2015223a8a150360657.pdf"]];
 const itemMap=new Map(ITEMS.map(x=>[x.id,x]));
 
@@ -1091,8 +1094,11 @@ function fullPackageCoversProduct(prod){
   // Play-beregneren, herunder dansk fodbold og Champions League.
   if(prod.id==='viaplay')return true;
 
-  // SkyShowtime er angivet som del af Fuldpakken.
-  if(prod.id==='skyshowtime')return true;
+  // SkyShowtime indtil 31. december 2026. TV 2 Play Favorit + Sport fra 1. januar 2027.
+  if(window.YS_PRICE_2027){
+    if(prod.id==='tv2play')return true;
+    if(prod.id==='skyshowtime')return false;
+  }else if(prod.id==='skyshowtime')return true;
 
   // 0-point/included kanaler er ikke en hindring.
   const item=itemMap.get(prod.id);
@@ -1117,6 +1123,7 @@ function fullPackageRuleCoverage(rule,playChoice,fullOnly){
   const minRank=intent==='full'?4:intent==='selected'?2:requiredCoverageRankForRule(rule,playChoice,fullOnly);
   const candidates=(rule.alternatives||[])
     .filter(a=>coverageRank(a.coverage)>=minRank)
+    .filter(a=>!window.YS_PRICE_2027 || a.verification_status==='confirmed')
     .filter(fullPackageCoversAlternative)
     .sort((a,b)=>coverageRank(b.coverage)-coverageRank(a.coverage));
 
@@ -1171,6 +1178,10 @@ function evaluateFullPackage(rules,play,fullOnly){
 function getFlowFullPrice(){
   const el=document.getElementById('flowFullPrice');
   if(!el)return 0;
+  if(!el.value.trim() && window.YS_PRICE_2027){
+    const standard=window.YS_CATALOG.prices.fixed_tv.standard_monthly_dkk;
+    return standard && standard.full ? standard.full : 0;
+  }
   const v=Number(el.value);
   return Number.isFinite(v)&&v>0?v:0;
 }
@@ -1178,7 +1189,7 @@ function getFlowFullPrice(){
 function fullPackageIsBest(rules,play,fullOnly){
   const check=evaluateFullPackage(rules,play,fullOnly);
   const flowPrice=getFlowFullPrice();
-  if(document.getElementById('wantStreaming')?.checked)return false;
+  if(!window.YS_PRICE_2027 && document.getElementById('wantStreaming')?.checked)return false;
   return !!(check.coversAll && flowPrice>0 && flowPrice<playPrice(play.packageCost));
 }
 
@@ -1447,7 +1458,7 @@ function detectTeams(text){
   matches=matches.filter(m=>!ruleMatches.some(x=>x.info.exact&&rangesOverlap(m.info,x.info)&&x.info.start<=m.info.start&&x.info.end>=m.info.end&&x.info.span>m.info.span));
   return matches.sort((a,b)=>b.info.score-a.info.score).map(x=>x.team);
 }
-function explicitTeamScope(text,team){let nt=norm(text);if(/\b(alle|alt|samtlige|alle kampe|alle turneringer|alt med)\b/i.test(text))return 'all';let lr=RULES.find(r=>r.key===team.leagueRule);if(lr&&lr.aliases.some(a=>aliasMatch(text,a))&&nt!==norm(team.name))return 'league';return ''}
+function explicitTeamScope(text,team){let nt=norm(text);if(/\b(alle|alt|samtlige|alle kampe|alle turneringer|alt med)\b/i.test(text))return 'all';let lr=RULES.find(r=>r.key===team.leagueRule);if(lr&&lr.aliases.some(a=>aliasMatch(text,a))&&nt!==norm(team.name))return 'league';return window.YS_PRICE_2027?'all':''}
 function teamRuleSet(team,scope){let keys=scope==='all'?team.allRules:[team.leagueRule];return keys.map(k=>RULES.find(r=>r.key===k)).filter(Boolean)}
 function renderTeamQuestion(team){let results=document.getElementById('sportResults'),empty=document.getElementById('sportEmptyResult');empty.style.display='none';let europeLink=team.europe?Object.entries({'Champions League':'ucl','Europa League':'europa','Conference League':'conference'}).find(([n])=>n===team.europe)?.[1]:'';let src=europeLink&&UEFA_TEAM_URLS[europeLink]?` <a href="${esc(UEFA_TEAM_URLS[europeLink])}" target="_blank" rel="noopener" style="color:#087c29;font-weight:900;text-decoration:none">Se UEFA-kilde</a>`:'';results.className='sport-results show';results.innerHTML=`<div class="team-question"><div class="tiny">KLUB FUNDET</div><h3>${esc(team.name)}</h3><p>Når kunden bare nævner en klub, vil guiden ikke gætte på om kunden mener ligaen eller alle klubbens turneringer.</p><div class="team-season">${esc(team.note||'')}${src}</div><div class="team-actions"><button class="league" type="button" onclick="chooseTeamScope('${esc(team.id)}','league')">Kun ${esc(RULES.find(r=>r.key===team.leagueRule)?.label||'ligaen')}</button><button class="all" type="button" onclick="chooseTeamScope('${esc(team.id)}','all')">Liga + pokaler + Europa</button></div></div>`}
 function chooseTeamScope(id,scope){teamScopeSelections[id]=scope;analyze()}

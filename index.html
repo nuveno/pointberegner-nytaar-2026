@@ -608,6 +608,8 @@ body{background:#fff;color:#111}
 <link rel="stylesheet" href="larger-logos.css?v=53">
 <link rel="stylesheet" href="brand/brand-v60.css?v=20261021d">
 <script src="data/catalog.js?v=20261021s"></script>
+<script src="data/catalog-2027.js?v=20270101"></script>
+<script src="brand/price-switch.js?v=20270101"></script>
 <link rel="stylesheet" href="brand/newyear-2026.css?v=20261228n">
 <script src="brand/fireworks.js?v=20261228n" defer></script>
 </head>
@@ -980,7 +982,7 @@ function renderModeUI(){
   }else{
     hero.innerHTML=`
       <div class="small">YouSee Play starter ved</div>
-      <div class="big">329 kr.</div>
+      <div class="big">${window.YS_CATALOG.prices.play.subscription.minimum_monthly_dkk} kr.</div>
       <div class="small">for de første 10 point</div>
       <div class="hero-rule"></div>
       <div class="small"><strong>+10 kr./md.</strong> pr. ekstra point. Beregneren tager automatisk højde for minimum 10 point.</div>

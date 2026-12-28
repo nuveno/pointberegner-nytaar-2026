@@ -1,5 +1,5 @@
 // V52: inspect every requested need against the existing catalogue.
-const NEED_FILLER=new Set('jeg vi kunden kunde vil gerne helst kunne kan skal have se ser følge følger med og samt også plus i på fra til af for den det de en et som er der vores min mit mine sin sit alle alt samtlige kampe kamp turneringer turnering sport sportsgrene uden reklamer noget lidt enkelte udvalgte kun både hver meget tak ønsker ønske'.split(' '));
+const NEED_FILLER=new Set('jeg vi kunden kunde vil gerne helst kunne kan skal have se ser følge følger med og samt også plus i på fra til af for den det de en et som er der vores min mit mine sin sit alle alt samtlige kampe kamp turneringer turnering sport sportsgrene uden reklamer noget lidt enkelte udvalgte kun både hver meget tak ønsker ønske han hun de mest primært primart normalt normalt bare typisk egentlig siger sagde plejer til daglig onske onsker folge folger pa bade vores noget lidt meget isaer især gerne gerne film serier streaming fodboldklub holdet klubben fodboldhold'.split(' ').map(norm));
 function inspectNeeds(text){
  const unknown=[],matched=[];
  for(const raw of positiveClauses(text)){

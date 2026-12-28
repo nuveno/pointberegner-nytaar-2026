@@ -1,8 +1,10 @@
-Nytår i stedet for jul.
+Nytår og priser fra 1. januar 2027 i samme udgave.
 
-- Båndet siger "Godt nytår!"
-- Farver: midnatsblå, champagne og guld. Raketter eksploderer i toppen.
-- Raketterne ligger bag indholdet, fanger ikke klik, og er slået fra ved udskrift og reduceret animation.
-- Ingen ændringer i beregninger, point, priser eller data.
-
-Netlify: Pak zip-filen ud og upload mappen, så index.html ligger i roden.
+- Båndet siger "Godt nytår!" med raketter.
+- Indtil 31. december 2026 bruges de nuværende priser.
+- Fra 1. januar 2027 (dansk tid) skifter siden selv til 2027-pakken:
+  Play 10/20/30/40: 349/449/549/649 kr./md.
+  Grund/Mellem/Fuld: 429/749/919 kr./md. Minipakken bliver 249.
+  Fuldpakken: Viaplay Premium og TV 2 Play Favorit + Sport. SkyShowtime er fjernet.
+- Du behøver ikke publicere en ny deploy den dag.
+- Tjek på forhånd med ?priser=2027. ?priser=2026 viser de gamle priser.
