@@ -612,43 +612,60 @@ body{background:#fff;color:#111}
 <script src="brand/price-switch.js?v=20270101"></script>
 <script src="brand/nye-tema.js?v=20270105"></script>
 <link rel="stylesheet" href="brand/newyear-2026.css?v=20270105b">
-<link rel="stylesheet" href="brand/klar.css?v=20270105c">
+<link rel="stylesheet" href="brand/klar.css?v=20270105b">
 <script src="brand/fireworks.js?v=20261228n" defer></script>
 </head>
 <body>
-<div class="salon">
-  <aside class="salon-nav">
-    <a class="salon-brand" href="index.html"><img src="brand/yousee-logo.svg" alt="YouSee" width="120" height="24"></a>
-    <p class="salon-creator">Søren Andersen M92269</p>
-    <label class="salon-search">
-      <span>Søg på alle hylder</span>
-      <input id="searchInput" type="search" placeholder="Netflix, TV 2, sport" aria-label="Søg">
-    </label>
-    <nav class="mode-tabs tool-tabs salon-modes" aria-label="Værktøj">
-      <button class="mode-tab active" id="modePlayBtn" data-mode="play" type="button">Play</button>
-      <button type="button" onclick="location.href='streaming/index.html'">Streaming</button>
-      <button class="mode-tab" id="modeLegacyBtn" data-mode="legacy" type="button">Bland selv</button>
-      <button class="mode-tab" id="modeSportBtn" type="button">Sport</button>
-      <button type="button" onclick="location.href='faste-pakker/index.html'">Faste pakker</button>
-    </nav>
-    <div class="mode-info" id="modeInfo">Bland selv tæller kun point. Prisen står på kundens aftale.</div>
-    <p class="salon-label">Hylder</p>
-    <div class="filters" id="filters"></div>
-  </aside>
-  <section class="salon-stage">
-    <p class="nye-skyline">Godt nytår</p>
-    <header class="shelf-head">
-      <h1 id="shelfTitle">Streamingtjenester</h1>
-      <p id="shelfHint">Én hylde ad gangen. Søgningen leder på alle.</p>
-    </header>
-    <div id="content"></div>
-    <div class="no-results" id="noResults">Ingen træf.</div>
-    <div class="hero" hidden>
-      <h1 id="heroMainTitle">Hvad vil du se?</h1>
-      <p id="heroMainText"></p>
-      <div class="hero-card" id="heroPriceCard"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <div class="brand"><img class="brand-logo" src="brand/yousee-logo.svg" alt="YouSee" width="145" height="28"> <span class="brand-badge">PLAY BEREGNER</span></div>
+      <div class="creator">Lavet af Søren Andersen M92269</div>
     </div>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Søg efter fx Netflix, TV 2, sport..." aria-label="Søg">
+      <span class="search-icon">⌕</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="nye-skyline">✦ &nbsp; Godt nytår! &nbsp; ✦</p>
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">● YouSee Play kanalberegner</span>
+      <h1 id="heroMainTitle">Hvad vil du se?</h1>
+      <p id="heroMainText">Vælg indhold, og se dine point og estimerede månedspris.</p>
+    </div>
+    <div class="hero-card" id="heroPriceCard">
+      <div class="small">YouSee Play starter ved</div>
+      <div class="big">329 kr.</div>
+      <div class="small">for de første 10 point</div>
+      <div class="hero-rule"></div>
+      <div class="small"><strong>+10 kr./md.</strong> pr. ekstra point. Beregneren tager automatisk højde for minimum 10 point.</div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section>
+    <div class="mode-switch-wrap">
+      <div class="mode-tabs tool-tabs" aria-label="Vælg beregnertype"><button class="mode-tab active" id="modePlayBtn" data-mode="play" type="button">YouSee Play</button>
+<button type="button" onclick="location.href='streaming/index.html'">YouSee Streaming <span class="tab-meta stream-new">NYHED</span></button>
+<button class="mode-tab" id="modeLegacyBtn" data-mode="legacy" type="button">Bland Selv <span class="tab-meta">LEGACY</span></button>
+<button class="mode-tab" id="modeSportBtn" type="button">Sport hjælp</button>
+<button type="button" onclick="location.href='faste-pakker/index.html'">Faste pakker</button></div>
+      <div class="mode-info" id="modeInfo">
+        Bland Selv beregner kun point. Din månedspris fremgår af kundens aftale.
+      </div>
+      
+
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="content"></div>
+    <div class="no-results" id="noResults">Ingen kanaler eller tjenester matcher din søgning.</div>
   </section>
+
   <aside class="side" id="summaryAnchor">
     <div class="summary">
       <div class="summary-top">
@@ -656,8 +673,6 @@ body{background:#fff;color:#111}
         <div class="price-row" id="priceRow"><span><strong>Estimeret månedspris</strong></span><span class="price" id="price">329 kr.</span></div>
         <div class="subtle" id="priceSubtle">pr. måned inkl. minimum 10 YouSee Play-point.</div>
         <div class="total-points"><span id="pointNumber">0</span> <span>point</span></div>
-        <div class="point-meter" id="pointMeter" aria-hidden="true"><span></span></div>
-        <div class="meter-scale"><span>10</span><span>20</span><span>30</span><span>40</span></div>
       </div>
       <div class="summary-body">
 
@@ -705,8 +720,7 @@ body{background:#fff;color:#111}
       </div>
     </div>
 </aside>
-<p class="rights-check-date"><span data-rights-review></span></p>
-</div>
+<p class="rights-check-date"><span data-rights-review></span></p></main>
 
 <div class="mobile-summary">
   <div><div class="mpts" id="mPoints">0 point</div><div class="mprice" id="mPrice">329 kr./md.</div></div>
@@ -820,7 +834,7 @@ const legacyPricing = window.YS_CATALOG.prices.bland_selv.point_prices;
 
 const legacyAvailableIds = new Set(Object.keys(legacyPricing));
 
-let activeCategory = 'Streamingtjenester';
+let activeCategory = 'Alle';
 let activeMode = localStorage.getItem('ysCalcMode') || 'play';
 if(!['play','legacy'].includes(activeMode)) activeMode='play';
 
@@ -990,9 +1004,8 @@ document.getElementById('modeSportBtn').onclick=()=>{window.location.href='sport
 /* Sport – hjælp ligger nu kun på /sport/. Den gamle indlejrede Sport-motor er fjernet for at undgå dobbelt/stale logik. */
 function renderFilters(){
   const el = document.getElementById('filters');
-  const shelves = categories.filter(c=>c!=='Alle');
-  el.innerHTML = shelves.map(c=>`<button class="filter ${c===activeCategory?'active':''}" data-cat="${c}">${c==='Altid inkluderet'?'Inkluderet':c}</button>`).join('');
-  el.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;document.getElementById('searchInput').value='';renderFilters();renderContent();});
+  el.innerHTML = categories.map(c=>`<button class="filter ${c===activeCategory?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  el.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;renderFilters();renderContent();});
 }
 
 function pointText(item){
@@ -1012,11 +1025,11 @@ function isSelected(id){return !!selected[id]}
 function cardHTML(item){
   item=getModeItem(item);
   const sel=isSelected(item.id);
-  return `<article class="tile ${sel?'selected':''} ${item.included?'included-card':''}" data-id="${item.id}">
-    <div class="tile-logo"><img src="${item.img}" alt="" onerror="this.style.display='none'"></div>
-    <div class="tile-name">${item.name}</div>
-    <div class="tile-points">${item.included?'Med':pointText(item)}</div>
-    ${item.options?'<div class="tile-more">Vælg variant</div>':''}
+  return `<article class="card ${sel?'selected':''} ${item.included?'included-card':''}" data-id="${item.id}">
+    ${item.options?'<span class="variant-note">flere varianter</span>':''}
+    <span class="check">✓</span>
+    <div class="logo-box"><img src="${item.img}" alt="${item.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="logo-fallback">${item.name}</div></div>
+    <div class="card-footer"><div class="card-name">${item.name}</div><div class="points ${item.legacyUnknown?'legacy-unknown':''}">${item.included?'Inkluderet':pointText(item)}</div></div>
     <button class="select-btn" aria-label="Vælg ${item.name}" data-id="${item.id}"></button>
   </article>`;
 }
@@ -1025,11 +1038,7 @@ function renderContent(){
   const q=document.getElementById('searchInput').value.trim().toLowerCase();
   const content=document.getElementById('content');
   let countShown=0;
-  const cats = q ? categories.slice(1) : [activeCategory];
-  const head=document.getElementById('shelfTitle');
-  const hint=document.getElementById('shelfHint');
-  if(head) head.textContent = q ? 'Søgning' : (activeCategory==='Altid inkluderet'?'Inkluderet':activeCategory);
-  if(hint) hint.textContent = q ? 'Viser træf på alle hylder.' : 'Én hylde ad gangen. Søgningen leder på alle.';
+  const cats = activeCategory==='Alle'?categories.slice(1):[activeCategory];
 
   const sourceItems = activeMode==='legacy'
     ? items.filter(i=>legacyAvailableIds.has(i.id))
@@ -1046,7 +1055,8 @@ function renderContent(){
     if(!arr.length) continue;
 
     countShown += arr.length;
-    html += `${q?`<h2 class="tile-group">${cat}</h2>`:''}<div class="tile-grid">${arr.map(cardHTML).join('')}</div>`;
+    const desc=cat==='Altid inkluderet'?'Følger med uden point':'';
+    html += `<section class="category" id="cat-${cat.replace(/\s/g,'-')}"><div class="category-head"><h2>${cat}</h2><div class="category-count">${desc||arr.length+' valg'}</div></div><div class="grid">${arr.map(cardHTML).join('')}</div></section>`;
   }
 
   content.innerHTML=html;
@@ -1228,12 +1238,6 @@ function renderSummary(){
   const legacy=activeMode==='legacy';
 
   document.getElementById('pointNumber').textContent=p;
-  const meter=document.getElementById('pointMeter');
-  if(meter){
-    meter.querySelector('span').style.width=Math.min(100,(p/40)*100)+'%';
-    meter.hidden=legacy;
-    meter.nextElementSibling.hidden=legacy;
-  }
   document.getElementById('price').textContent=price.toLocaleString('da-DK')+' kr.';
   document.getElementById('summaryCount').textContent=`${list.length} valgt`;
 

@@ -1,68 +1,45 @@
-/* Salon. Ny farve, ny opsætning. Beregningen er den samme. */
-html:not(.nye-aktiv) .nye-skyline{display:none!important}
-body{background:#efe6d6!important;color:#241c16!important}
-body .topbar{background:#241c16!important;border:0!important}
-body .brand,body .creator,body .topbar .brand-badge{color:#f6efe4!important}
+/* Roligere arbejdsflade. Ændrer ikke priser eller point. */
+body :is(.hero,.stream-hero,.clean-intro) :is(.eyebrow,.clean-kicker),
+body :is(.hero,.stream-hero,.clean-intro) p:not(.nye-skyline){display:none!important}
+body :is(.hero-inner,.clean-intro-inner){grid-template-columns:1fr!important;padding-top:4px!important;padding-bottom:12px!important;gap:0!important}
+body .stream-hero{padding-top:4px!important;padding-bottom:12px!important}
+body :is(.hero,.stream-hero,.clean-intro) h1{font-size:28px!important;line-height:1.15!important;letter-spacing:-.8px!important;margin:2px 0 0!important;max-width:none!important}
+#heroPriceCard{display:none!important}
 
-.salon{display:grid;grid-template-columns:232px minmax(0,1fr) 320px;min-height:100vh;align-items:start}
-.salon-nav{position:sticky;top:0;height:100vh;overflow:auto;background:#241c16;color:#f6efe4;padding:22px 16px 28px}
-.salon-brand{display:inline-flex;background:#fffaf3;padding:8px 10px;border-radius:12px}
-.salon-creator{margin:6px 0 18px;font-size:11px;letter-spacing:.04em;color:#d9cbb8}
-.salon-search{display:grid;gap:6px;font-size:11px;color:#d9cbb8;margin-bottom:16px}
-.salon-search input{width:100%;box-sizing:border-box;border:0;border-radius:12px;background:#3a3128;color:#fffaf3;padding:12px 12px;font-size:14px}
-.salon-label{margin:18px 0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b7a898}
-.salon-stage{padding:22px 26px 90px}
-.shelf-head h1{margin:0;font-size:42px;letter-spacing:-1.5px;line-height:1}
-.shelf-head p,.nye-skyline{margin:8px 0 18px;color:#7c6b5a;font-size:14px}
-.tile-group{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7c6b5a;margin:18px 0 8px}
-.tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tile{position:relative;min-height:148px;background:#fffaf3;border:1px solid #eadfce;border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
-.tile-logo{height:52px;display:flex;align-items:center}
-.tile-logo img{max-height:42px;max-width:120px;object-fit:contain}
-.tile-name{font-weight:750;font-size:16px}
-.tile-points{font-size:13px;color:#7c6b5a}
-.tile-more{font-size:12px;color:#9a3412;font-weight:700}
-.tile.selected{background:#9a3412;border-color:#9a3412;color:#fffaf3}
-.tile.selected .tile-points,.tile.selected .tile-more{color:#ffd7c2}
-.tile .select-btn{position:absolute;inset:0;background:transparent;border:0;cursor:pointer}
+body .tool-tabs{padding:4px!important;gap:3px!important}
+body .tool-tabs>button,body .mode-tab{min-height:0!important;padding:8px 10px!important;font-size:13px!important;font-weight:750!important}
 
-body .salon .tool-tabs{display:grid!important;gap:4px!important;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
-body .salon .tool-tabs>button,body .salon .mode-tab{text-align:left!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#f6efe4!important;padding:8px 10px!important;font-size:14px!important;box-shadow:none!important}
-body .salon .tool-tabs>button:is(.active,[aria-current=page]),body .salon .mode-tab.active{background:#c2410c!important;color:#fffaf3!important}
-body .salon .filters{display:grid!important;gap:2px!important;position:static!important;background:transparent!important;padding:0!important;overflow:visible!important}
-body .salon .filter{text-align:left!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#f3e7d8!important;padding:8px 10px!important;font-size:14px!important;font-weight:650!important;box-shadow:none!important}
-body .salon .filter.active{background:#efe6d6!important;color:#241c16!important}
-body .mode-info{color:#d9cbb8;font-size:12px;margin-top:8px}
-body .mode-info.show{display:block}
+body .filters{gap:4px!important;padding:2px 0 8px!important;top:66px!important}
+body .filter{padding:5px 9px!important;font-size:12px!important;font-weight:650!important;background:transparent!important;border-color:transparent!important;color:#5c6560!important;box-shadow:none!important}
+body .filter.active{background:#e7f8ec!important;border-color:#b7e4c4!important;color:#0b6b2c!important}
 
-body .side{position:sticky;top:0;padding:18px 16px 18px 0}
-body .summary{background:#fffaf3!important;border:1px solid #eadfce!important;border-radius:22px!important;overflow:hidden;box-shadow:none!important}
-body .summary-top{background:#9a3412!important;color:#fffaf3!important;border:0!important;padding:18px!important}
-body .price-row{display:block!important}
-body .price-row .price{display:block;font-size:40px!important;line-height:.95;letter-spacing:-1.5px;color:#fffaf3!important}
-body .summary-top .subtle,body .total-points,body .meter-scale{color:#ffd7c2!important}
-body .point-meter{height:8px;margin-top:10px;background:#7c2d12;border-radius:99px;overflow:hidden}
-body .point-meter span{display:block;height:100%;background:#ffe8d6}
-body .meter-scale{display:flex;justify-content:space-between;font-size:10px;margin-top:4px}
-body .summary-body{padding:14px 16px 16px}
-body .action.primary,body .modal-save{background:#241c16!important;color:#fffaf3!important;border:0!important;border-radius:12px!important}
-body .action.secondary{border-radius:12px!important;background:#fffaf3!important}
+body .card.selected,body .service.selected,body .mobile-choice:has(input:checked),body .stream-toggle:has(input:checked){border:2px solid #00a63a!important;background:#f3fff6!important;box-shadow:none!important}
+body .card.selected .points,body .card.selected .check{background:#dff6e6!important;color:#0b6b2c!important}
 
-body .modal-backdrop{background:rgba(36,28,22,.55)!important;align-items:center!important;justify-content:center!important;padding:24px!important;pointer-events:auto!important}
-body .modal-backdrop.open{display:flex!important}
-body .modal{width:min(440px,100%);border-radius:22px;background:#fffaf3;max-height:calc(100vh - 48px);overflow:auto}
+body .summary-top{padding:14px 16px 12px!important;background:#161616!important;border-bottom:3px solid #00d639!important;color:#fff!important}
+body .summary-top .price,body .summary-top .total{color:#fff!important}
+body .summary-body{padding-top:10px}
+body .plan{margin-bottom:8px}
+body .selection-list{display:grid;gap:6px;max-height:240px;overflow:auto;margin:0 0 10px}
+body .selection-list .sel{padding:6px 8px}
+body .selection-list .empty{font-size:13px;color:#667068;padding:4px 0 8px}
 
-body .kundesag-rail,body .kundesag-chip{background:#9a3412;color:#fffaf3}
-body :is(.sport-analyze-btn,.clean-analyze,.main-cta,.package-pick[aria-pressed=true]){background:#c2410c!important;color:#fffaf3!important;border-color:#9a3412!important}
-body .mobile-summary{background:#241c16!important;border-top:3px solid #c2410c!important}
-body .mobile-summary button{background:#c2410c!important;color:#fffaf3!important;border:0!important}
+body .equipment-box{margin-top:8px;border:1px solid #e4e4e4;border-radius:12px;padding:0 10px;background:#fff}
+body .equipment-box summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;cursor:pointer;font-size:13px}
+body .equipment-box summary::-webkit-details-marker{display:none}
+body .equipment-box .equipment-row{padding-bottom:10px}
+body .quiet-note{margin-top:8px;font-size:12px;color:#667068}
+body .quiet-note summary{cursor:pointer;padding:6px 0}
+body .quiet-note .notice{margin:0 0 8px;padding:0;border:0;background:transparent}
 
-@media(max-width:1100px){
-  .salon{grid-template-columns:1fr}
-  .salon-nav{position:relative;height:auto}
-  .tile-grid{grid-template-columns:1fr 1fr}
-  body .side{position:static;padding:0 16px 24px}
-  body.has-kundesag .stream-width,body.has-kundesag .fixed-main,body.has-kundesag .clean-wrap{margin-right:0}
-  body .kundesag-rail{top:auto;left:0;right:0;bottom:0;width:auto;border-radius:16px 16px 0 0}
+body :is(.action.primary,.modal-save,.sport-analyze-btn,.clean-analyze,.main-cta,.overview-button,#doneVariants){background:#00d639!important;color:#10210f!important;border:1px solid #00b832!important;box-shadow:none!important}
+body .package-pick{background:#fff!important;color:#10210f!important;border:1px solid #cfcfcf!important;box-shadow:none!important}
+body .package-pick[aria-pressed=true]{background:#00d639!important;color:#10210f!important;border-color:#00b832!important}
+body .tool-tabs>button:is(.active,[aria-current=page]),body .mode-tab.active{background:#00d639!important;color:#10210f!important;border-color:#00b832!important;box-shadow:none!important}
+body .mobile-summary{background:#161616!important;border-top:3px solid #00d639!important}
+body .mobile-summary button{background:#00d639!important;color:#10210f!important;border-color:#00b832!important}
+
+@media(max-width:670px){
+  body :is(.hero,.stream-hero,.clean-intro) h1{font-size:24px!important}
+  body .filters{top:108px!important}
 }
-@media(max-width:700px){.tile-grid{grid-template-columns:1fr 1fr}}
