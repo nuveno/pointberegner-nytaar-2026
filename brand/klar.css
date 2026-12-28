@@ -1,45 +1,74 @@
-/* Roligere arbejdsflade. Ændrer ikke priser eller point. */
-body :is(.hero,.stream-hero,.clean-intro) :is(.eyebrow,.clean-kicker),
-body :is(.hero,.stream-hero,.clean-intro) p:not(.nye-skyline){display:none!important}
-body :is(.hero-inner,.clean-intro-inner){grid-template-columns:1fr!important;padding-top:4px!important;padding-bottom:12px!important;gap:0!important}
-body .stream-hero{padding-top:4px!important;padding-bottom:12px!important}
-body :is(.hero,.stream-hero,.clean-intro) h1{font-size:28px!important;line-height:1.15!important;letter-spacing:-.8px!important;margin:2px 0 0!important;max-width:none!important}
-#heroPriceCard{display:none!important}
+/* Arbejdsbord. Samme ramme på alle faner. Beregningen er uændret. */
+html:not(.nye-aktiv) :is(.hero,.stream-hero,.clean-intro){display:none!important}
+html.nye-aktiv :is(.hero,.stream-hero,.clean-intro){display:block!important;padding:0!important;min-height:0!important;background:#0c1430!important;border:0!important}
+html.nye-aktiv :is(.hero-inner,.clean-intro-inner,.stream-hero .stream-width){display:none!important}
+html.nye-aktiv .nye-skyline{padding:7px 12px!important;font-size:12px!important;letter-spacing:.18em!important}
 
-body .tool-tabs{padding:4px!important;gap:3px!important}
-body .tool-tabs>button,body .mode-tab{min-height:0!important;padding:8px 10px!important;font-size:13px!important;font-weight:750!important}
+body{background:#f4f6f4!important;color:#1c2420!important}
+body .topbar{background:#fff!important;border-bottom:1px solid #e4e8e4!important}
+body .search input{height:42px;border-radius:12px!important;background:#f4f6f4!important;font-size:15px!important}
+body .wrap,body .clean-wrap,body .stream-width,body .fixed-main{max-width:1420px}
+body .mode-switch-wrap{margin-bottom:8px}
+body .tool-tabs{background:#fff!important;border:1px solid #e4e8e4!important;padding:4px!important;gap:3px!important;border-radius:12px!important}
+body .tool-tabs>button,body .mode-tab{min-height:0!important;padding:7px 10px!important;font-size:13px!important;font-weight:700!important;background:transparent!important;color:#3d4943!important;border-color:transparent!important;box-shadow:none!important}
+body .tool-tabs>button:is(.active,[aria-current=page]),body .mode-tab.active{background:#00d639!important;color:#10210f!important;border-color:#00b832!important}
 
-body .filters{gap:4px!important;padding:2px 0 8px!important;top:66px!important}
-body .filter{padding:5px 9px!important;font-size:12px!important;font-weight:650!important;background:transparent!important;border-color:transparent!important;color:#5c6560!important;box-shadow:none!important}
-body .filter.active{background:#e7f8ec!important;border-color:#b7e4c4!important;color:#0b6b2c!important}
+body .filters{gap:2px!important;padding:0 0 8px!important;background:transparent!important}
+body .filter{padding:4px 8px!important;font-size:12px!important;font-weight:650!important;background:transparent!important;border-color:transparent!important;color:#667068!important;box-shadow:none!important}
+body .filter.active{background:#e7f8ec!important;color:#0b6b2c!important;border-color:#c6ead2!important}
 
-body .card.selected,body .service.selected,body .mobile-choice:has(input:checked),body .stream-toggle:has(input:checked){border:2px solid #00a63a!important;background:#f3fff6!important;box-shadow:none!important}
-body .card.selected .points,body .card.selected .check{background:#dff6e6!important;color:#0b6b2c!important}
+body .category{margin:0 0 14px}
+body .category-head{margin-bottom:6px}
+body .category-head h2{font-size:15px!important;margin:0}
+body .grid{display:flex!important;flex-direction:column!important;gap:6px!important}
+body .row-card{position:relative;display:grid!important;grid-template-columns:22px 64px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:0!important;height:52px;padding:0 12px!important;border:1px solid #e3e7e3!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+body .row-card .logo-box{width:64px!important;height:32px!important;margin:0!important;padding:0!important;background:transparent!important}
+body .row-card .logo-box img{max-height:28px!important;max-width:60px!important}
+body .row-card .card-name{font-size:14px!important;font-weight:700}
+body .row-card .points{font-size:12px!important;color:#5c6761}
+body .row-card .variant-note{position:static!important;font-size:11px;color:#7a847e;background:transparent;padding:0}
+body .row-card .check{position:static!important;display:none;width:18px;height:18px;border-radius:50%;background:#00d639;color:#10210f;font-size:12px;align-items:center;justify-content:center}
+body .row-card.selected{border:1px solid #00a63a!important;background:#f3fff6!important;box-shadow:none!important}
+body .row-card.selected .check{display:flex!important}
+body .row-card.selected .points{color:#0b6b2c!important;background:transparent!important;font-weight:750}
+body .select-btn{position:absolute;inset:0}
 
-body .summary-top{padding:14px 16px 12px!important;background:#161616!important;border-bottom:3px solid #00d639!important;color:#fff!important}
-body .summary-top .price,body .summary-top .total{color:#fff!important}
-body .summary-body{padding-top:10px}
-body .plan{margin-bottom:8px}
-body .selection-list{display:grid;gap:6px;max-height:240px;overflow:auto;margin:0 0 10px}
-body .selection-list .sel{padding:6px 8px}
-body .selection-list .empty{font-size:13px;color:#667068;padding:4px 0 8px}
+body .summary{border:1px solid #e3e7e3!important;border-radius:16px!important;overflow:hidden;background:#fff!important}
+body .summary-top{padding:16px!important;background:#171c19!important;border-bottom:0!important;color:#fff!important}
+body .price-row{display:block!important}
+body .price-row .price{display:block;font-size:34px!important;line-height:1;letter-spacing:-1px;color:#fff!important;margin-top:4px}
+body .total-points{margin-top:8px;font-size:13px;color:#c9d2cc}
+body .point-meter{height:8px;margin-top:10px;background:#2a332e;border-radius:99px;overflow:hidden}
+body .point-meter span{display:block;height:100%;width:0;background:#00d639;border-radius:99px}
+body .meter-scale{display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:#9aa59e}
+body .plan{font-size:13px;color:#3d4943}
+body .selection-list{display:grid;gap:4px;max-height:280px;overflow:auto}
+body .sel{display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:8px;padding:4px 0}
+body .sel img{width:28px;height:18px;object-fit:contain}
 
-body .equipment-box{margin-top:8px;border:1px solid #e4e4e4;border-radius:12px;padding:0 10px;background:#fff}
-body .equipment-box summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;cursor:pointer;font-size:13px}
-body .equipment-box summary::-webkit-details-marker{display:none}
-body .equipment-box .equipment-row{padding-bottom:10px}
-body .quiet-note{margin-top:8px;font-size:12px;color:#667068}
-body .quiet-note summary{cursor:pointer;padding:6px 0}
-body .quiet-note .notice{margin:0 0 8px;padding:0;border:0;background:transparent}
+body .modal-backdrop{background:transparent!important;align-items:flex-start!important;justify-content:flex-end!important;padding:92px 400px 24px 24px!important;pointer-events:none!important}
+body .modal-backdrop.open{display:flex!important}
+body .modal{pointer-events:auto;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 130px);overflow:auto;border-radius:16px;box-shadow:0 18px 50px rgba(16,24,18,.2)}
 
-body :is(.action.primary,.modal-save,.sport-analyze-btn,.clean-analyze,.main-cta,.overview-button,#doneVariants){background:#00d639!important;color:#10210f!important;border:1px solid #00b832!important;box-shadow:none!important}
-body .package-pick{background:#fff!important;color:#10210f!important;border:1px solid #cfcfcf!important;box-shadow:none!important}
-body .package-pick[aria-pressed=true]{background:#00d639!important;color:#10210f!important;border-color:#00b832!important}
-body .tool-tabs>button:is(.active,[aria-current=page]),body .mode-tab.active{background:#00d639!important;color:#10210f!important;border-color:#00b832!important;box-shadow:none!important}
-body .mobile-summary{background:#161616!important;border-top:3px solid #00d639!important}
-body .mobile-summary button{background:#00d639!important;color:#10210f!important;border-color:#00b832!important}
+body .kundesag-rail{position:fixed;z-index:30;top:84px;right:16px;width:250px;background:#171c19;color:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+body .kundesag-top{display:grid;gap:2px}
+body .kundesag-top strong{font-size:28px;letter-spacing:-1px}
+body .kundesag-top small,body .kundesag-list{color:#c9d2cc;font-size:12px}
+body .kundesag-list{max-height:220px;overflow:auto;margin:10px 0}
+body .kundesag-list p{display:flex;justify-content:space-between;gap:8px;margin:4px 0}
+body .kundesag-rail a{color:#b8f5c4;font-size:13px;font-weight:700}
+body.has-kundesag .clean-wrap,body.has-kundesag .stream-width,body.has-kundesag .fixed-main{margin-right:270px}
+body .kundesag-chip{display:flex;justify-content:space-between;gap:8px;align-items:baseline;background:#171c19;color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+body .kundesag-chip strong{font-size:18px}
+body .billigere{margin:8px 16px 14px;color:#0b6b2c;font-weight:750;font-size:13px}
 
-@media(max-width:670px){
-  body :is(.hero,.stream-hero,.clean-intro) h1{font-size:24px!important}
-  body .filters{top:108px!important}
+body :is(.action.primary,.modal-save,.sport-analyze-btn,.clean-analyze,.main-cta){background:#00d639!important;color:#10210f!important;border:1px solid #00b832!important;box-shadow:none!important}
+body .mobile-summary{background:#171c19!important;border-top:3px solid #00d639!important}
+body .mobile-summary button{background:#00d639!important;color:#10210f!important}
+
+@media(max-width:1100px){
+  body.has-kundesag .clean-wrap,body.has-kundesag .stream-width,body.has-kundesag .fixed-main{margin-right:0}
+  body .kundesag-rail{top:auto;right:0;left:0;bottom:0;width:auto;border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+  body .kundesag-list,body .kundesag-rail a{display:none}
+  body .modal-backdrop{padding:12px!important;align-items:flex-end!important}
 }
